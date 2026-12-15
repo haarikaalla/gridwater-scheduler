@@ -1,0 +1,40 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "days": 44,
+  "test_days": 3,
+  "train_days": 14,
+  "jobs_per_day": 16,
+  "alpha": 0.1,
+  "horizon": 12,
+  "time_limit": 3,
+  "policies": [
+    "fcfs",
+    "edf",
+    "round-robin",
+    "energy-only",
+    "water-only",
+    "carbon-only",
+    "cost-only",
+    "grid-only",
+    "cache-only",
+    "deterministic",
+    "robust",
+    "joint-risk",
+    "joint-cache",
+    "cooperative",
+    "independent",
+    "adaptive-power",
+    "oracle"
+  ]
+}

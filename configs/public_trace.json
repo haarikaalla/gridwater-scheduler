@@ -1,0 +1,7 @@
+{
+  "seeds": [0],
+  "alpha": 0.1,
+  "horizon": 12,
+  "time_limit": 5,
+  "policies": ["edf","energy-only","water-only","deterministic","robust","joint-risk","cooperative","oracle"]
+}

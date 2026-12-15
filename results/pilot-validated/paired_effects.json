@@ -1,0 +1,770 @@
+[
+  {
+    "policy": "fcfs",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 0.9058186033071166,
+    "ci95": [
+      0.7470427422365875,
+      1.0746452749101363
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "fcfs",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 2.563163833091798,
+    "ci95": [
+      2.094738593706086,
+      3.0586873106674486
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "fcfs",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "fcfs",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.03333333333333333,
+    "ci95": [
+      0.0,
+      0.1
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "edf",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 0.9129412942277512,
+    "ci95": [
+      0.7340242035724521,
+      1.0893549324424028
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "edf",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 2.6665394418798365,
+    "ci95": [
+      2.1085230138304825,
+      3.185621802736697
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "edf",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "edf",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.03333333333333333,
+    "ci95": [
+      0.0,
+      0.1
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "round-robin",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 1.7825820381842008,
+    "ci95": [
+      1.5934507492005088,
+      1.9781230008223125
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "round-robin",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 8.810044103290533,
+    "ci95": [
+      8.101992452870888,
+      9.607746121373035
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "round-robin",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "round-robin",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.03333333333333333,
+    "ci95": [
+      0.0,
+      0.1
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "energy-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -0.3196143372403185,
+    "ci95": [
+      -0.375455932999975,
+      -0.26261161929629534
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "energy-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 4.3580324668825705,
+    "ci95": [
+      3.914516139625069,
+      4.772733772570723
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "energy-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "energy-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "water-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 0.5641095860038974,
+    "ci95": [
+      0.4311340532343005,
+      0.7070051348851524
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "water-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -1.254965234190891,
+    "ci95": [
+      -1.4117507260701034,
+      -1.0784212848054298
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "water-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "water-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.03333333333333333,
+    "ci95": [
+      0.0,
+      0.1
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "carbon-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 1.4179594561905517,
+    "ci95": [
+      1.2831489399600091,
+      1.5463837839667038
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "carbon-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 1.7980660011092233,
+    "ci95": [
+      1.4900522521561637,
+      2.0834391128561363
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "carbon-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "carbon-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cost-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 0.5012374650179041,
+    "ci95": [
+      0.3106608365439747,
+      0.6553851677291908
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cost-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 4.56355352203491,
+    "ci95": [
+      4.171052097419363,
+      4.9405873877760085
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cost-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cost-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "grid-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -0.8059958794644999,
+    "ci95": [
+      -0.8966686214321271,
+      -0.71491439014933
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "grid-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 4.629526562030432,
+    "ci95": [
+      3.8332822042304264,
+      5.414862906959673
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "grid-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "grid-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cache-only",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": 1.6936040493185955,
+    "ci95": [
+      1.5234918119492353,
+      1.8888449724116805
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cache-only",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": 9.760349943847977,
+    "ci95": [
+      8.34536733443562,
+      11.181106978270554
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cache-only",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cache-only",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "robust",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -30.548730425755217,
+    "ci95": [
+      -35.82710169502144,
+      -25.84435347301578
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "robust",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -12.636859682233723,
+    "ci95": [
+      -15.009373404968908,
+      -10.50311212933735
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "robust",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.5541666666666667,
+    "ci95": [
+      0.4625,
+      0.6499999999999999
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "robust",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-risk",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -16.082928013714728,
+    "ci95": [
+      -24.14715712087146,
+      -8.36957861258253
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-risk",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -6.406911703801372,
+    "ci95": [
+      -9.865609049587672,
+      -3.016391817034795
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-risk",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.28541666666666665,
+    "ci95": [
+      0.14791666666666664,
+      0.4270833333333333
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-risk",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-cache",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -16.460946907605937,
+    "ci95": [
+      -24.338211264637412,
+      -8.616380801021892
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-cache",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -6.8728159732422025,
+    "ci95": [
+      -10.07803434790142,
+      -3.732659781615583
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-cache",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.275,
+    "ci95": [
+      0.13958333333333334,
+      0.40838541666666645
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "joint-cache",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cooperative",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -15.701795855821917,
+    "ci95": [
+      -23.47682307164283,
+      -8.180501086530802
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cooperative",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -6.4583930836605985,
+    "ci95": [
+      -9.657587378508426,
+      -3.327154988506276
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cooperative",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.26458333333333334,
+    "ci95": [
+      0.13541666666666669,
+      0.39588541666666643
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "cooperative",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "independent",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -19.83856778435445,
+    "ci95": [
+      -27.430517377342422,
+      -12.267157751823099
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "independent",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -5.550443114911847,
+    "ci95": [
+      -9.56227605826509,
+      -1.5370274915942639
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "independent",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.33125,
+    "ci95": [
+      0.19583333333333333,
+      0.46463541666666647
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "independent",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "adaptive-power",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -16.466729810029477,
+    "ci95": [
+      -24.341761487415308,
+      -8.621861298680557
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "adaptive-power",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -6.879898577132027,
+    "ci95": [
+      -10.100352821615235,
+      -3.7465388551168486
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "adaptive-power",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.275,
+    "ci95": [
+      0.13958333333333334,
+      0.40838541666666645
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "adaptive-power",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "oracle",
+    "reference": "deterministic",
+    "metric": "total_energy_kwh",
+    "mean_difference": -0.11503953886721092,
+    "ci95": [
+      -0.17446596349485913,
+      -0.0633084608157475
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "oracle",
+    "reference": "deterministic",
+    "metric": "total_water_l",
+    "mean_difference": -0.16038691262987256,
+    "ci95": [
+      -0.40523383547478786,
+      0.002865381177884815
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "oracle",
+    "reference": "deterministic",
+    "metric": "deadline_miss_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  },
+  {
+    "policy": "oracle",
+    "reference": "deterministic",
+    "metric": "joint_day_violation_rate",
+    "mean_difference": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "pairs": 10,
+    "unit": "paired scenario seed; not independent climate years"
+  }
+]

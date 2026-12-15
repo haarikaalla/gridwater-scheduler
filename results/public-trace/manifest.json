@@ -1,0 +1,113 @@
+{
+  "kind": {
+    "kind": "counterfactual-public-trace-simulation",
+    "sources": [
+      {
+        "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "file": "eia_2024_h1.csv",
+        "sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+        "retrieved_utc": "2026-12-15T06:33:00.719914+00:00",
+        "licence_note": "EIA public-domain data; attribution required"
+      },
+      {
+        "url": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2020GPUTraces/pai_task_table.tar.gz",
+        "file": "pai_task_table.tar.gz",
+        "sha256": "cd1d6dc3215d2a8607ccf6b6dd952b5db776df86926c73259fea7c1499ac40e5",
+        "retrieved_utc": "2026-12-15T06:35:24.141343+00:00",
+        "licence_note": "Alibaba GPU2020 CC BY 4.0"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72494023234.csv",
+        "file": "weather_ciso.csv",
+        "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+        "retrieved_utc": "2026-12-15T06:36:59.819931+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72243012960.csv",
+        "file": "weather_erco.csv",
+        "sha256": "f9723e81e305a58bc0567d1c921afe3e25f97aa0dfbcda96606c24dd01f8663a",
+        "retrieved_utc": "2026-12-15T06:36:59.143665+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72509014739.csv",
+        "file": "weather_isne.csv",
+        "sha256": "be1ddf31fabe9aeeeeaca7d10867ce44a46eef73676d8ac52b521fe321dfa586",
+        "retrieved_utc": "2026-12-15T06:36:59.110262+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      }
+    ],
+    "environment_period_start_utc": "2024-01-02T00:00:00",
+    "hours": 1440,
+    "weather_missing_before_causal_fill": {
+      "ciso": 0,
+      "erco": 0,
+      "isne": 0
+    },
+    "observed": [
+      "EIA regional hourly demand",
+      "NOAA station dry-bulb temperature",
+      "Alibaba task execution starts/durations/resource requests"
+    ],
+    "derived": [
+      "EIA demand scaled to training mean 7 kW",
+      "hourly mean temperature",
+      "integer GPU and duration rounding"
+    ],
+    "assumed": [
+      "hypothetical sites",
+      "PUE/WUE dry-bulb formulas",
+      "daily water budgets",
+      "grid caps",
+      "carbon .3 kg/kWh",
+      "price .12/kWh",
+      "indirect water .2 L/kWh",
+      "GPU power .3 kW",
+      "deadlines"
+    ],
+    "runtime_information": "Idealized known-service-time replay for every scheduler; NOT a causal runtime prediction study",
+    "trace_scope": "Individual successful single-instance GPU tasks, not full jobs; dependencies not reconstructed; no inferred cache reuse",
+    "trace_rows_read": 1261050,
+    "trace_parse_errors": 523913,
+    "eligible_tasks": 420748,
+    "window_tasks": 23986,
+    "selected_tasks": 48,
+    "demand_scale_kW_per_proxy_kW": [
+      3417844.6428571427,
+      7739865.773809523,
+      2092994.9404761905
+    ],
+    "geography": "Weather station proxies for hypothetical CISO/ERCO/ISNE facilities; no watershed/Aqueduct join yet"
+  },
+  "config_sha256": "900bb64e2f5ce75501cb7e1437350bcf658b0181c1409e2c63d3bf0857998896",
+  "source_hashes": {
+    "__init__.py": "c68af45ace03ea54dac8e172caf2ef6b07a5de70b4f0f6ce274aae5f9f89e253",
+    "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "cache.py": "39d91074669a8d8c1c53746dff82534701836bcddacf40af71da3a613ed63b7e",
+    "cli.py": "d33e3d1ee3c115608fa80ee1236ec2b6e32fa319c2f804aced6905ce18051bf6",
+    "data.py": "e256aee5a4efd002eda4973ede1f5c27cae781dbcdffa22793c0e7ed2ac3af69",
+    "evaluation.py": "17779306b8026b670a2e9da59d00e38f29becee5c0e07d9a24333ea0e150f6aa",
+    "experiment.py": "b551dafc0bbc7b0d3733cc8559dbc4867f3d62a68beaf4165516a5f2878ba3c8",
+    "fixtures.py": "9e144123e48a22a81bdb257acb0ae570097361988d963d9ff24da06c36d96974",
+    "forecast.py": "341d6e13e0753f8f973ceca7852651e6b6128ba7f1ba26c5079724b74ca92a84",
+    "model.py": "bdcf510d4906b196397259d012b0f34a87ffdac7fd15eed1be4b3fb4a6134430",
+    "scheduler.py": "f4ee5dd9acdc242cff3505ea99d1b8eb567fe546a0c5ff0cc02c975b96aedb5b",
+    "simulator.py": "eea2406341b777a5bb1ead69aa9b2c3f56f5086d1dba30c31a5a474989b16dcb"
+  },
+  "git_revision": null,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "elapsed_seconds": 1.5860973379999876,
+  "scenario": "data/processed/public",
+  "scenario_sha256": "125c229e0878fb4bbc5908fed31342b9df69a20f7ffb1ce38ff11028397e7808",
+  "failures": 0,
+  "results_are": "simulation, not operational deployment",
+  "statistical_status": "exploratory; no confirmed hypotheses or novelty claims"
+}

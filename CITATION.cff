@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research software, cite its exact commit and the underlying datasets separately."
+title: "GridWater Scheduler"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Alla
+    given-names: Haarika
+repository-code: "https://github.com/haarikaalla/gridwater-scheduler"
+abstract: "A trace-driven research simulator for energy-water scheduling under environmental forecast uncertainty."

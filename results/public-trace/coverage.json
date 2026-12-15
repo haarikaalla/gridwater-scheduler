@@ -1,0 +1,26 @@
+[
+  {
+    "seed": 0,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.35303373900798884,
+      0.0213667824074074,
+      0.07852112268518519
+    ],
+    "upper_margin_by_variable": [
+      2.4665227894068473,
+      0.08727492832215646,
+      0.3279158435707984
+    ],
+    "q": 4.103550413683855,
+    "calibration_blocks": 35,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  }
+]

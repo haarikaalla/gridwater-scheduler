@@ -1,0 +1,128 @@
+{
+  "sites": [
+    {
+      "name": "CISO-proxy",
+      "gpus": 4,
+      "memory_gb": 64,
+      "idle_kw": 0.1,
+      "daily_water_l": 10,
+      "cache_gb": 8,
+      "load_gb_per_slot": 4,
+      "transfer_kwh_per_gb": 0.002,
+      "transfer_cost_per_gb": 0.01,
+      "scarcity": 1
+    },
+    {
+      "name": "ERCO-proxy",
+      "gpus": 4,
+      "memory_gb": 64,
+      "idle_kw": 0.1,
+      "daily_water_l": 10,
+      "cache_gb": 8,
+      "load_gb_per_slot": 4,
+      "transfer_kwh_per_gb": 0.002,
+      "transfer_cost_per_gb": 0.01,
+      "scarcity": 1
+    },
+    {
+      "name": "ISNE-proxy",
+      "gpus": 4,
+      "memory_gb": 64,
+      "idle_kw": 0.1,
+      "daily_water_l": 10,
+      "cache_gb": 8,
+      "load_gb_per_slot": 4,
+      "transfer_kwh_per_gb": 0.002,
+      "transfer_cost_per_gb": 0.01,
+      "scarcity": 1
+    }
+  ],
+  "start": 1344,
+  "stop": 1440,
+  "train_end": 480,
+  "calibration_end": 1320,
+  "slot_hours": 1,
+  "slots_per_day": 24,
+  "provenance": {
+    "kind": "counterfactual-public-trace-simulation",
+    "sources": [
+      {
+        "url": "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+        "file": "eia_2024_h1.csv",
+        "sha256": "26768c495c3ba987e29d79df2e40d4e741f9dbcff086f53c12ff774465756a10",
+        "retrieved_utc": "2026-12-15T06:33:00.719914+00:00",
+        "licence_note": "EIA public-domain data; attribution required"
+      },
+      {
+        "url": "https://aliopentrace.oss-cn-beijing.aliyuncs.com/v2020GPUTraces/pai_task_table.tar.gz",
+        "file": "pai_task_table.tar.gz",
+        "sha256": "cd1d6dc3215d2a8607ccf6b6dd952b5db776df86926c73259fea7c1499ac40e5",
+        "retrieved_utc": "2026-12-15T06:35:24.141343+00:00",
+        "licence_note": "Alibaba GPU2020 CC BY 4.0"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72494023234.csv",
+        "file": "weather_ciso.csv",
+        "sha256": "d88a869e9a37e80c94a70d8dc038038f75d58146b2c752a2a3fb6c8f36bf0dcd",
+        "retrieved_utc": "2026-12-15T06:36:59.819931+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72243012960.csv",
+        "file": "weather_erco.csv",
+        "sha256": "f9723e81e305a58bc0567d1c921afe3e25f97aa0dfbcda96606c24dd01f8663a",
+        "retrieved_utc": "2026-12-15T06:36:59.143665+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      },
+      {
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2024/72509014739.csv",
+        "file": "weather_isne.csv",
+        "sha256": "be1ddf31fabe9aeeeeaca7d10867ce44a46eef73676d8ac52b521fe321dfa586",
+        "retrieved_utc": "2026-12-15T06:36:59.110262+00:00",
+        "licence_note": "NOAA NODD ISD public data; https://registry.opendata.aws/noaa-isd/"
+      }
+    ],
+    "environment_period_start_utc": "2024-01-02T00:00:00",
+    "hours": 1440,
+    "weather_missing_before_causal_fill": {
+      "ciso": 0,
+      "erco": 0,
+      "isne": 0
+    },
+    "observed": [
+      "EIA regional hourly demand",
+      "NOAA station dry-bulb temperature",
+      "Alibaba task execution starts/durations/resource requests"
+    ],
+    "derived": [
+      "EIA demand scaled to training mean 7 kW",
+      "hourly mean temperature",
+      "integer GPU and duration rounding"
+    ],
+    "assumed": [
+      "hypothetical sites",
+      "PUE/WUE dry-bulb formulas",
+      "daily water budgets",
+      "grid caps",
+      "carbon .3 kg/kWh",
+      "price .12/kWh",
+      "indirect water .2 L/kWh",
+      "GPU power .3 kW",
+      "deadlines"
+    ],
+    "runtime_information": "Idealized known-service-time replay for every scheduler; NOT a causal runtime prediction study",
+    "trace_scope": "Individual successful single-instance GPU tasks, not full jobs; dependencies not reconstructed; no inferred cache reuse",
+    "trace_rows_read": 1261050,
+    "trace_parse_errors": 523913,
+    "eligible_tasks": 420748,
+    "window_tasks": 23986,
+    "selected_tasks": 48,
+    "demand_scale_kW_per_proxy_kW": [
+      3417844.6428571427,
+      7739865.773809523,
+      2092994.9404761905
+    ],
+    "geography": "Weather station proxies for hypothetical CISO/ERCO/ISNE facilities; no watershed/Aqueduct join yet"
+  },
+  "environment_sha256": "d85646c385b792ffef5ed01d0454c0d98a09e98b345ea819206dee4c70e9140d"
+}

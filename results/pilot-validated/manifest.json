@@ -1,0 +1,37 @@
+{
+  "kind": {
+    "kind": "synthetic",
+    "seed": 9,
+    "all_values": "generated test scenarios, not measurements"
+  },
+  "config_sha256": "916bf97896fbc07e583d26715f9c2e40de5e1fb2fa4451bab195103f6a4ba11d",
+  "source_hashes": {
+    "__init__.py": "c68af45ace03ea54dac8e172caf2ef6b07a5de70b4f0f6ce274aae5f9f89e253",
+    "__main__.py": "cf7390a2508a0fcad4777a4a629fc5212ab655cb45845975995f835676a834e3",
+    "cache.py": "39d91074669a8d8c1c53746dff82534701836bcddacf40af71da3a613ed63b7e",
+    "cli.py": "d33e3d1ee3c115608fa80ee1236ec2b6e32fa319c2f804aced6905ce18051bf6",
+    "data.py": "e256aee5a4efd002eda4973ede1f5c27cae781dbcdffa22793c0e7ed2ac3af69",
+    "evaluation.py": "17779306b8026b670a2e9da59d00e38f29becee5c0e07d9a24333ea0e150f6aa",
+    "experiment.py": "b551dafc0bbc7b0d3733cc8559dbc4867f3d62a68beaf4165516a5f2878ba3c8",
+    "fixtures.py": "9e144123e48a22a81bdb257acb0ae570097361988d963d9ff24da06c36d96974",
+    "forecast.py": "341d6e13e0753f8f973ceca7852651e6b6128ba7f1ba26c5079724b74ca92a84",
+    "model.py": "bdcf510d4906b196397259d012b0f34a87ffdac7fd15eed1be4b3fb4a6134430",
+    "scheduler.py": "f4ee5dd9acdc242cff3505ea99d1b8eb567fe546a0c5ff0cc02c975b96aedb5b",
+    "simulator.py": "eea2406341b777a5bb1ead69aa9b2c3f56f5086d1dba30c31a5a474989b16dcb"
+  },
+  "git_revision": null,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "processor": "",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "elapsed_seconds": 67.89372689999999,
+  "scenario": null,
+  "scenario_sha256": null,
+  "failures": 0,
+  "results_are": "simulation, not operational deployment",
+  "statistical_status": "exploratory; no confirmed hypotheses or novelty claims"
+}

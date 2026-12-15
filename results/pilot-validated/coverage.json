@@ -1,0 +1,242 @@
+[
+  {
+    "seed": 0,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 0.6666666666666666,
+    "marginal_coverage": [
+      0.9953703703703703,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.43126405985217353,
+      0.0168368303331651,
+      0.027249611123981665
+    ],
+    "upper_margin_by_variable": [
+      1.5125997223290841,
+      0.06621516521261431,
+      0.11776118921056611
+    ],
+    "q": 3.143621054273063,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 1,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4186400088971079,
+      0.017599601654361433,
+      0.028837429084537052
+    ],
+    "upper_margin_by_variable": [
+      1.7649899736899988,
+      0.07739167879133502,
+      0.12425209851953244
+    ],
+    "q": 3.598494457672383,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 2,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4408249844895833,
+      0.01827183479396868,
+      0.03340987992868979
+    ],
+    "upper_margin_by_variable": [
+      1.9942260838157597,
+      0.08458192157708032,
+      0.1352061684208095
+    ],
+    "q": 3.9660172117534835,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 3,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4302213530261148,
+      0.019377431440545382,
+      0.027972393578958418
+    ],
+    "upper_margin_by_variable": [
+      1.633754405828274,
+      0.06763414769830474,
+      0.11680327964239728
+    ],
+    "q": 3.28846174137562,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 4,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3792063203721461,
+      0.01638596937741469,
+      0.02719272778422464
+    ],
+    "upper_margin_by_variable": [
+      1.5804338879248057,
+      0.07205211243709987,
+      0.11686666075640256
+    ],
+    "q": 3.2583282155452977,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 5,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3710035092007949,
+      0.018194858699332895,
+      0.02861544378218499
+    ],
+    "upper_margin_by_variable": [
+      1.685899220707223,
+      0.07065580144937605,
+      0.11341579570585085
+    ],
+    "q": 3.2915160082465724,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 6,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4275940178127768,
+      0.017404666715320868,
+      0.02902090925226178
+    ],
+    "upper_margin_by_variable": [
+      1.6249223262915082,
+      0.07164895295534993,
+      0.11674430873206133
+    ],
+    "q": 3.3679251506829844,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 7,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3986457751812737,
+      0.016493330057703648,
+      0.030028509945905755
+    ],
+    "upper_margin_by_variable": [
+      1.6160535019845488,
+      0.07103409565298834,
+      0.1126013892712621
+    ],
+    "q": 3.3877224578258716,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 8,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4030438427470868,
+      0.01604960450580173,
+      0.028744192815027186
+    ],
+    "upper_margin_by_variable": [
+      1.7695616651579609,
+      0.07352579640917413,
+      0.12002105972062194
+    ],
+    "q": 3.5509329893167867,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "seed": 9,
+    "target_coverage": 0.9,
+    "n_nonoverlapping_blocks": 3,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3675258743890511,
+      0.017919431398132332,
+      0.025955062536939372
+    ],
+    "upper_margin_by_variable": [
+      1.7481040262287808,
+      0.07705800997496343,
+      0.12584583483625056
+    ],
+    "q": 3.5784097254725378,
+    "calibration_blocks": 26,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  }
+]
