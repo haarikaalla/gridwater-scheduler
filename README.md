@@ -114,3 +114,24 @@ The implementation supports an exploratory study. It does **not** establish nove
 ## Related work
 
 GridWater is informed by [WaterWise](https://doi.org/10.1145/3710848.3710891), [WACE](https://doi.org/10.1109/TCC.2016.2535201), [uncertainty-aware decarbonization](https://arxiv.org/abs/2407.02390), [conformal chance-constrained operation](https://arxiv.org/abs/2510.04053), [probabilistic carbon-aware scheduling](https://arxiv.org/abs/2410.21510), [GCOS](https://doi.org/10.1016/j.dcan.2025.11.006) and [Zeus](https://www.usenix.org/conference/nsdi23/presentation/you). See [research decisions](docs/decisions.md) and the literature matrix for scope and attribution.
+
+## Conclusion: toward sustainable data-center workloads
+
+The goal is to complete useful AI work while reducing facility energy use, water consumption and grid pressure. GridWater chooses **when and where to start flexible jobs**, subject to deadlines, compute capacity and environmental limits.
+
+| Implemented technique | How it can help | What must be checked |
+|---|---|---|
+| Joint energy–water optimization | Selects time/region assignments using both energy and direct plus electricity-related water costs, rather than optimizing either resource alone. | Lower water use can require more energy; report both metrics for comparable completed work. |
+| Cooling-aware time and region selection | Uses forecast facility overhead (PUE) and direct water intensity (WUE) to prefer lower-consumption operating conditions. | Cooling coefficients are assumed scenarios, not measured facility efficiencies. |
+| Calibrated uncertainty bounds | Adds simultaneous forecast bounds to grid-load and daily direct-water constraints. | Wide bounds can reject useful jobs; empirical coverage and violations must be reported alongside completion. |
+| Rolling replanning | Revises pending-job placements as new observations arrive, while preserving running-task reservations and water already spent. | It does not migrate running jobs, and cannot make infeasible environmental limits feasible. |
+| Model-cache reuse | Avoids repeated cold-load latency, transfers and associated energy when the exact tenant/model/version is cached. | Reuse benefits are tested synthetically; the public replay supplies no evidence of cache savings. |
+| Optional power modes and regional coordination | Explores power–duration trade-offs and feasible placement across regions. | Lower power can increase runtime and total energy; these extensions have not established material generalized savings. |
+
+**What the recorded evidence shows.** In the current [public-source replay](docs/validation.md#public-source-replay), deterministic joint optimization and earliest-deadline-first scheduling both complete all 48 jobs. Reported energy changes from 58.8129 to 58.7653 kWh (about **0.081% lower**) and water from 29.2980 to 29.0630 L (about **0.802% lower**), with no observed joint daily violations for either policy. These are small, scenario-specific simulated differences using public input traces, not measured data-center savings or a statistically established general benefit.
+
+The risk-aware policy completes fewer jobs in that replay. Its lower total consumption therefore cannot be interpreted as an efficiency improvement. The follow-up analysis discussed for this project likewise found that improving synthetic completion did not establish resource savings and did not transfer successfully to the public replay. That follow-up's full run records must accompany any numerical claims added to this repository; the existing pilot above is a separate experiment.
+
+A defensible sustainability conclusion must report energy (kWh), direct and indirect water (L), completed workload, deadline misses, grid/water violations and solver failures together. Compare equivalent service and workload composition, retain idle and transfer accounting, and distinguish synthetic experiments from public-input simulations. Tune on validation data only, keep environmental limits fixed, and evaluate a frozen final method once on held-out data.
+
+**Project takeaway:** GridWater implements and tests techniques for balancing energy, water and grid demand. The current evidence supports a small modeled energy–water improvement for one matched-service baseline comparison and exposes important uncertainty-related failure cases; it does not yet establish reliable savings across real data centers.
