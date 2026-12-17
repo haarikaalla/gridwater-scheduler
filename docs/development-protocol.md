@@ -11,3 +11,6 @@ Step 2: construct a parameter/source register and run one-factor endpoint sensit
 Step 3: spatially join NOAA station coordinates (explicit hypothetical site proxies) to official Aqueduct 4.0 baseline annual catchments, require a unique covering polygon and valid score. Missing joins fail closed. Compare fixed, reciprocal B0/(1+s), and linear B0*(1-0.15s) budgets. B0 is an assumed reference allocation, not inferred watershed supply. Report litres and score-weighted direct consumption separately; indirect water has no generating-watershed join.
 
 Retain failures and all variant outcomes. Save configs, input and source hashes, software versions, raw per-run outputs, solver status and generated figures/tables. No raw third-party datasets committed. Stop for the user's approval at the Steps 1–3 checkpoint, clearly distinguishing implemented analysis from gates not scientifically passed.
+
+
+Pre-run amendment: the March 1 start failed weather QC (four consecutive missing CISO hours, maximum allowed fill is three). Use January 2, 100 days, which prepared successfully. This overlaps historical development data and is explicitly NOT held-out evidence. No environmental limits changed.

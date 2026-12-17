@@ -28,7 +28,8 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
         if pending and (now-start)%policy.replan_every==0:
             d=decide(pending,sites,caches,policy,env,calibration,now,stop,it,gpu,memory,used_water,used_it)
             solver_log.append({'slot':now,'status':d.status,'gap':d.gap,'seconds':d.seconds,
-                               'candidates':d.candidates,'messages':d.messages,'planned_unserved':d.planned_unserved})
+                               'candidates':d.candidates,'messages':d.messages,'planned_unserved':d.planned_unserved,
+                               'diagnostics':d.diagnostics})
             # Only current starts are committed. Future tentative plans are recomputed.
             for c in d.selected:
                 if c.start != now:
@@ -103,3 +104,4 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
     return {'summary':summary,'placements':placements,'hourly':hourly,'solver_log':solver_log,
             'policy':asdict(policy),'unserved_jobs':[j.id for j in jobs if j.id not in dispatched],
             'daily_joint_events':[{'day':k,'violation':v} for k,v in sorted(by_day.items())]}
+

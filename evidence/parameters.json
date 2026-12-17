@@ -1,0 +1,257 @@
+[
+  {
+    "parameter": "facility_pue",
+    "value": 1.1,
+    "unit": "facility kWh / IT kWh",
+    "status": "published",
+    "source_year": 2024,
+    "source": "https://datacenters.google/efficiency/",
+    "scope": "Google fleet TTM; hypothetical constant-PUE scenario",
+    "sensitivity": [
+      1.1,
+      1.58
+    ],
+    "limitation": "Fleet value is not a validated hourly cooling curve; 1.58 is a separately reported 2023 industry comparison"
+  },
+  {
+    "parameter": "direct_consumption_wue",
+    "value": 1.15,
+    "unit": "L consumed / IT kWh",
+    "status": "published",
+    "source_year": 2025,
+    "source": "https://services.google.com/fh/files/misc/measuring_the_environmental_impact_of_delivering_ai_at_google_scale.pdf",
+    "scope": "2023 and 2024 Google LLM-supporting data centers; section 3.3",
+    "sensitivity": [
+      0.575,
+      1.725
+    ],
+    "limitation": "Sensitivity endpoints are assumed +/-50%, not a published confidence interval"
+  },
+  {
+    "parameter": "direct_consumed_fraction",
+    "value": 0.8,
+    "unit": "consumption / withdrawal",
+    "status": "published",
+    "source_year": 2025,
+    "source": "https://services.google.com/fh/files/misc/measuring_the_environmental_impact_of_delivering_ai_at_google_scale.pdf",
+    "scope": "Google reported average; section 3.3",
+    "sensitivity": [
+      0.7,
+      0.9
+    ],
+    "limitation": "Transfer to hypothetical sites assumed; endpoints assumed, use to derive withdrawals separately"
+  },
+  {
+    "parameter": "indirect_consumption_ngcc_tower",
+    "value": 0.77600941572,
+    "unit": "L consumed / facility kWh",
+    "status": "derived",
+    "source_year": 2012,
+    "source": "https://doi.org/10.1088/1748-9326/7/4/045802",
+    "scope": "Table 2 median natural gas combined-cycle cooling tower 205 US gal/MWh",
+    "sensitivity": [
+      0.49210353191999995,
+      1.1356235352
+    ],
+    "limitation": "Technology scenario only; not the hourly grid mix of CISO ERCO ISNE"
+  },
+  {
+    "parameter": "indirect_consumption_original",
+    "value": 0.2,
+    "unit": "L consumed / facility kWh",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/fixtures.py; scripts/prepare_public_data.py",
+    "scope": "Historical baseline",
+    "sensitivity": [
+      0.1,
+      2.0
+    ],
+    "limitation": "Original broad endpoints not measured regional values"
+  },
+  {
+    "parameter": "gpu_profile",
+    "value": null,
+    "unit": "W and seconds/epoch",
+    "status": "published",
+    "source_year": 2023,
+    "source": "https://github.com/ml-energy/zeus/blob/9604d1346215f820fb04983cb3df2468f9c873e4/examples/research_reproducibility/zeus_nsdi23/trace/summary_power_v100.csv",
+    "scope": "V100; CIFAR100 ShuffleNetV2 Adam batch 1024; seven caps 100\u2013250 W",
+    "sensitivity": "All seven measured profile rows",
+    "limitation": "Unknown Alibaba tasks cannot be identified as this model; transfer is a counterfactual only"
+  },
+  {
+    "parameter": "gpu_kw_original",
+    "value": 0.3,
+    "unit": "kW / GPU",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Constant incremental task power",
+    "sensitivity": [
+      0.1,
+      0.3
+    ],
+    "limitation": "Not actual GPU power; datasheet maximum is not mean task consumption"
+  },
+  {
+    "parameter": "idle_kw",
+    "value": 0.1,
+    "unit": "kW / site",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Idle IT power",
+    "sensitivity": [
+      0.05,
+      0.2
+    ],
+    "limitation": "No server inventory or idle measurements available"
+  },
+  {
+    "parameter": "transfer_kwh_per_gb",
+    "value": 0.002,
+    "unit": "kWh / GB",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Network energy outside facility boundary",
+    "sensitivity": [
+      0.001,
+      0.004
+    ],
+    "limitation": "Network water and location-specific electricity mix not modelled"
+  },
+  {
+    "parameter": "pue_temperature_formula",
+    "value": "1.15 + max(T-10,0)*0.01",
+    "unit": "dimensionless",
+    "status": "assumed",
+    "source_year": null,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Historical public replay dry-bulb scenario",
+    "sensitivity": "0x and 2x amplitude around training mean",
+    "limitation": "No cooling plant wet-bulb or load-dependent fit; constant published scenario is alternative, not validation of curve"
+  },
+  {
+    "parameter": "wue_temperature_formula",
+    "value": "0.2 + max(T-5,0)*0.025",
+    "unit": "L / IT kWh",
+    "status": "assumed",
+    "source_year": null,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Historical cooling consumption proxy",
+    "sensitivity": "0x and 2x amplitude around training mean",
+    "limitation": "Consumption boundary assumed; do not substitute withdrawal WUE"
+  },
+  {
+    "parameter": "daily_water_reference",
+    "value": 10,
+    "unit": "L / site / day",
+    "status": "assumed",
+    "source_year": null,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Reference allocation for hypothetical four-GPU site",
+    "sensitivity": "fixed; reciprocal; linear",
+    "limitation": "Not observed watershed supply, utility allocation or permit"
+  },
+  {
+    "parameter": "grid_limit",
+    "value": "training 95th percentile + 1.5",
+    "unit": "proxy kW",
+    "status": "derived",
+    "source_year": 2024,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Training-only normalized demand",
+    "sensitivity": "Held fixed across uncertainty variants",
+    "limitation": "Not physical congestion or utility capacity"
+  },
+  {
+    "parameter": "demand_normalization",
+    "value": "training mean / 7",
+    "unit": "observed kW / proxy kW",
+    "status": "derived",
+    "source_year": 2024,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "EIA hourly demand scaled to hypothetical facilities",
+    "sensitivity": "Not varied in this checkpoint",
+    "limitation": "Changes physical scale; outputs are counterfactual"
+  },
+  {
+    "parameter": "carbon_coefficient",
+    "value": 0.3,
+    "unit": "kg CO2 / kWh",
+    "status": "assumed",
+    "source_year": null,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Public replay reporting only",
+    "sensitivity": "Not varied: carbon objective weight zero",
+    "limitation": "Not hourly grid carbon; not used for sustainability claims"
+  },
+  {
+    "parameter": "electricity_price",
+    "value": 0.12,
+    "unit": "currency / kWh",
+    "status": "assumed",
+    "source_year": null,
+    "source": "scripts/prepare_public_data.py",
+    "scope": "Public replay reporting only",
+    "sensitivity": "Not varied: cost objective weight zero",
+    "limitation": "Cannot establish acceptable real-world cost"
+  },
+  {
+    "parameter": "transfer_price",
+    "value": 0.01,
+    "unit": "currency / GB",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Network price",
+    "sensitivity": "Not varied: cost objective weight zero",
+    "limitation": "Not a real contract tariff"
+  },
+  {
+    "parameter": "load_rate",
+    "value": 4,
+    "unit": "GB / hour-slot",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Load latency",
+    "sensitivity": "Not varied in this checkpoint",
+    "limitation": "Network contention not modelled"
+  },
+  {
+    "parameter": "memory_capacity",
+    "value": 64,
+    "unit": "GB / site",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Hypothetical host capacity",
+    "sensitivity": "Not varied in this checkpoint",
+    "limitation": "No deployed hardware validation"
+  },
+  {
+    "parameter": "cache_capacity",
+    "value": 8,
+    "unit": "GB / site",
+    "status": "assumed",
+    "source_year": null,
+    "source": "src/gridwater/model.py",
+    "scope": "Synthetic model cache",
+    "sensitivity": "Not varied; cache disabled in primary checkpoint",
+    "limitation": "No inferred public-trace reuse"
+  },
+  {
+    "parameter": "scarcity_score",
+    "value": null,
+    "unit": "Aqueduct score 0\u20135",
+    "status": "published",
+    "source_year": 2023,
+    "source": "https://doi.org/10.46830/writn.23.00061",
+    "scope": "Unique station-point catchment joins",
+    "sensitivity": "Alternative budget mappings",
+    "limitation": "Screening indicator; not water availability and not real-time hydrology"
+  }
+]

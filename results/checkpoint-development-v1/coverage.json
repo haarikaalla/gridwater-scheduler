@@ -1,0 +1,502 @@
+[
+  {
+    "run_id": "synthetic-20__deterministic__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.40547218502124593,
+      0.017637673224133323,
+      0.02750197310757823
+    ],
+    "upper_margin_by_variable": [
+      1.8967513475020539,
+      0.0776019144349445,
+      0.13176683849761914
+    ],
+    "q": 3.73467029487387,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-20__joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.40547218502124593,
+      0.017637673224133323,
+      0.02750197310757823
+    ],
+    "upper_margin_by_variable": [
+      1.8967513475020539,
+      0.0776019144349445,
+      0.13176683849761914
+    ],
+    "q": 3.73467029487387,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-20__family-budgets__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.40547218502124593,
+      0.017637673224133323,
+      0.02750197310757823
+    ],
+    "upper_margin_by_variable": [
+      1.9494960533063164,
+      0.07975986210273395,
+      0.13364580724959907
+    ],
+    "q": 3.73467029487387,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-20__rolling-joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.75,
+    "marginal_coverage": [
+      1.0,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.40547218502124593,
+      0.017637673224133323,
+      0.02750197310757823
+    ],
+    "upper_margin_by_variable": [
+      1.78579142412413,
+      0.07306220368634185,
+      0.12405848056092786
+    ],
+    "q": 3.73467029487387,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-20__score-cvar__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.40547218502124593,
+      0.017637673224133323,
+      0.02750197310757823
+    ],
+    "upper_margin_by_variable": [
+      1.9233486810027145,
+      0.07869009291507804,
+      0.13361454855854224
+    ],
+    "q": 3.787039980272322,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-21__deterministic__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3949762800878625,
+      0.01550039896402856,
+      0.025173211444667474
+    ],
+    "upper_margin_by_variable": [
+      1.7509776481551687,
+      0.07667417845181518,
+      0.12944161831320086
+    ],
+    "q": 3.6969888635907626,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-21__joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3949762800878625,
+      0.01550039896402856,
+      0.025173211444667474
+    ],
+    "upper_margin_by_variable": [
+      1.7509776481551687,
+      0.07667417845181518,
+      0.12944161831320086
+    ],
+    "q": 3.6969888635907626,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-21__family-budgets__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3949762800878625,
+      0.01550039896402856,
+      0.025173211444667474
+    ],
+    "upper_margin_by_variable": [
+      1.8410721916791555,
+      0.08061936022781989,
+      0.12210608066035691
+    ],
+    "q": 3.6969888635907626,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-21__rolling-joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3949762800878625,
+      0.01550039896402856,
+      0.025173211444667474
+    ],
+    "upper_margin_by_variable": [
+      1.7509776481551687,
+      0.07667417845181518,
+      0.12944161831320086
+    ],
+    "q": 3.6969888635907626,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-21__score-cvar__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 1.0,
+    "marginal_coverage": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.3949762800878625,
+      0.01550039896402856,
+      0.025173211444667474
+    ],
+    "upper_margin_by_variable": [
+      1.7983646278495324,
+      0.07874922363654747,
+      0.1329447169079065
+    ],
+    "q": 3.797041046663374,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-22__deterministic__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      0.9965277777777778,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4305301647984699,
+      0.016059492207218962,
+      0.028653644073665125
+    ],
+    "upper_margin_by_variable": [
+      1.66199842040015,
+      0.07131645341783702,
+      0.11565887764833244
+    ],
+    "q": 3.457462509096829,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-22__joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      0.9965277777777778,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4305301647984699,
+      0.016059492207218962,
+      0.028653644073665125
+    ],
+    "upper_margin_by_variable": [
+      1.66199842040015,
+      0.07131645341783702,
+      0.11565887764833244
+    ],
+    "q": 3.457462509096829,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-22__family-budgets__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      0.9965277777777778,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4305301647984699,
+      0.016059492207218962,
+      0.028653644073665125
+    ],
+    "upper_margin_by_variable": [
+      1.7455568089438014,
+      0.07490194895808422,
+      0.11565887764833244
+    ],
+    "q": 3.457462509096829,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-22__rolling-joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.75,
+    "marginal_coverage": [
+      1.0,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4305301647984699,
+      0.016059492207218962,
+      0.028653644073665125
+    ],
+    "upper_margin_by_variable": [
+      1.768478312685143,
+      0.07588551207930701,
+      0.12306883946456107
+    ],
+    "q": 3.457462509096829,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "synthetic-22__score-cvar__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      0.9965277777777778,
+      0.9965277777777778,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.4305301647984699,
+      0.016059492207218962,
+      0.028653644073665125
+    ],
+    "upper_margin_by_variable": [
+      1.6939150739457187,
+      0.07268599896487044,
+      0.11787996539550497
+    ],
+    "q": 3.523858861641537,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "public-development__deterministic__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      1.0,
+      0.9652777777777778,
+      0.9861111111111112
+    ],
+    "mae_by_variable": [
+      0.31706006594905367,
+      0.01739045138888888,
+      0.06101085069444443
+    ],
+    "upper_margin_by_variable": [
+      3.4795589350560903,
+      0.12311998816875655,
+      0.4625955650373768
+    ],
+    "q": 5.7889371907325895,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "public-development__joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      1.0,
+      0.9652777777777778,
+      0.9861111111111112
+    ],
+    "mae_by_variable": [
+      0.31706006594905367,
+      0.01739045138888888,
+      0.06101085069444443
+    ],
+    "upper_margin_by_variable": [
+      3.4795589350560903,
+      0.12311998816875655,
+      0.4625955650373768
+    ],
+    "q": 5.7889371907325895,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "public-development__family-budgets__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      1.0,
+      0.9722222222222222,
+      0.9548611111111112
+    ],
+    "mae_by_variable": [
+      0.31706006594905367,
+      0.01739045138888888,
+      0.06101085069444443
+    ],
+    "upper_margin_by_variable": [
+      4.404504981083657,
+      0.15584808628956498,
+      0.3098912131600085
+    ],
+    "q": 5.7889371907325895,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "public-development__rolling-joint__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      1.0,
+      0.96875,
+      0.9861111111111112
+    ],
+    "mae_by_variable": [
+      0.31706006594905367,
+      0.01739045138888888,
+      0.06101085069444443
+    ],
+    "upper_margin_by_variable": [
+      4.250347306745729,
+      0.1503934032694303,
+      0.5650692661532508
+    ],
+    "q": 5.7889371907325895,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  },
+  {
+    "run_id": "public-development__score-cvar__base__base",
+    "diagnostic_scope": "joint bounds, including for point-policy reference",
+    "target_coverage": 0.95,
+    "n_nonoverlapping_blocks": 4,
+    "path_coverage": 0.5,
+    "marginal_coverage": [
+      1.0,
+      0.96875,
+      1.0
+    ],
+    "mae_by_variable": [
+      0.31706006594905367,
+      0.01739045138888888,
+      0.06101085069444443
+    ],
+    "upper_margin_by_variable": [
+      4.096189632407801,
+      0.1449387202492955,
+      0.5445745259300759
+    ],
+    "q": 6.814824794153548,
+    "calibration_blocks": 60,
+    "guarantee": "Empirical evaluation; no time-series or conditional safety guarantee"
+  }
+]
