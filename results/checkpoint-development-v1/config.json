@@ -1,0 +1,26 @@
+{
+  "alpha": 0.05,
+  "seeds": [
+    20,
+    21,
+    22
+  ],
+  "days": 100,
+  "train_days": 20,
+  "calibration_days": 80,
+  "evaluation_days": 4,
+  "jobs_per_day": 12,
+  "public_date": "2024-01-02T00:00:00",
+  "public_tasks": 48,
+  "horizon": 12,
+  "time_limit": 5,
+  "variants": [
+    "deterministic",
+    "joint",
+    "family-budgets",
+    "rolling-joint",
+    "score-cvar"
+  ],
+  "statistical_status": "exploratory development; not final held-out evidence",
+  "preparation_amendment": "March window rejected for four-hour CISO weather gap; January start selected for data quality before scheduling runs; development only"
+}

@@ -20,7 +20,8 @@ from gridwater.model import Environment,Site,Job
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def prepare(raw,output):
+def prepare(raw,output, date='2024-01-02T00:00:00', days=60, train_days=20,
+            calibration_days=55, evaluation_days=4, task_count=48):
     raw,output=Path(raw),Path(output)
     if output.exists() and any(output.iterdir()):
         raise ValueError('Use a new output directory to preserve provenance')
@@ -30,8 +31,10 @@ def prepare(raw,output):
     for record in sources['sources']:
         if sha256(raw/record['file']) != record['sha256']:
             raise ValueError('Downloaded source checksum changed')
-    hours=60*24;train_end=20*24;cal_end=55*24;start=56*24;stop=hours
-    date='2024-01-02T00:00:00'
+    hours=days*24;train_end=train_days*24;cal_end=calibration_days*24
+    start=(days-evaluation_days)*24;stop=hours
+    if not (2 <= train_days < calibration_days < days-evaluation_days) or task_count < 1:
+        raise ValueError('Need chronological train/calibration/purge/evaluation split')
     demand=parse_eia(raw/'eia_2024_h1.csv',['CISO','ERCO','ISNE'],date,hours)
     temperature=[];missing={}
     for name in ['ciso','erco','isne']:
@@ -75,7 +78,7 @@ def prepare(raw,output):
     # Four days of original time offsets; deterministic subsample without time compression.
     window=[x for x in records if x[0]<earliest+(stop-start-8)*3600]
     window.sort(key=lambda x:hashlib.sha256(x[4].encode()).hexdigest())
-    selected=sorted(window[:48])
+    selected=sorted(window[:task_count])
     jobs=[]
     for i,(st,et,gpu,mem,key) in enumerate(selected):
         release=start+int((st-earliest)//3600)
@@ -101,4 +104,11 @@ def prepare(raw,output):
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser();p.add_argument('--raw',default=str(ROOT/'data/raw'));p.add_argument('--output',default=str(ROOT/'data/processed/public'))
-    a=p.parse_args();prepare(a.raw,a.output)
+    p.add_argument('--date',default='2024-01-02T00:00:00')
+    p.add_argument('--days',type=int,default=60)
+    p.add_argument('--train-days',type=int,default=20)
+    p.add_argument('--calibration-days',type=int,default=55)
+    p.add_argument('--evaluation-days',type=int,default=4)
+    p.add_argument('--task-count',type=int,default=48)
+    a=p.parse_args();prepare(a.raw,a.output,a.date,a.days,a.train_days,a.calibration_days,a.evaluation_days,a.task_count)
+

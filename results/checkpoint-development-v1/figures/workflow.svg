@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="636.004688pt" height="202.32pt" viewBox="0 0 636.004688 202.32" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-17T06:29:45.914069</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 202.32 
+L 636.004688 202.32 
+L 636.004688 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <g id="patch_2">
+     <path d="M 69.042656 128.554172 
+L 160.882031 128.554172 
+Q 168.082031 128.554172 168.082031 121.354172 
+L 168.082031 102.565828 
+Q 168.082031 95.365828 160.882031 95.365828 
+L 69.042656 95.365828 
+Q 61.842656 95.365828 61.842656 102.565828 
+L 61.842656 121.354172 
+Q 61.842656 128.554172 69.042656 128.554172 
+z
+" style="fill: #e5eef6; stroke: #527c98; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(69.042656 109.404422)">EIA / NOAA / Alibaba</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(78.114375 119.482453)">Aqueduct / Zeus</text>
+   </g>
+   <g id="patch_3">
+    <path d="M 172.760164 111.96 
+Q 190.289145 111.96 206.700093 111.96 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 203.100093 110.16 
+L 206.700093 111.96 
+L 203.100093 113.76 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <g id="patch_4">
+     <path d="M 217.388672 128.554172 
+L 291.536016 128.554172 
+Q 298.736016 128.554172 298.736016 121.354172 
+L 298.736016 102.565828 
+Q 298.736016 95.365828 291.536016 95.365828 
+L 217.388672 95.365828 
+Q 210.188672 95.365828 210.188672 102.565828 
+L 210.188672 121.354172 
+Q 210.188672 128.554172 217.388672 128.554172 
+z
+" style="fill: #e5eef6; stroke: #527c98; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(217.388672 109.404422)">Causal forecasts</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(220.678594 119.482453)">Risk envelopes</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 312.260164 111.96 
+Q 329.789145 111.96 346.200093 111.96 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 342.600093 110.16 
+L 346.200093 111.96 
+L 342.600093 113.76 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_3">
+    <g id="patch_6">
+     <path d="M 343.991953 128.554172 
+L 443.932734 128.554172 
+Q 451.132734 128.554172 451.132734 121.354172 
+L 451.132734 102.565828 
+Q 451.132734 95.365828 443.932734 95.365828 
+L 343.991953 95.365828 
+Q 336.791953 95.365828 336.791953 102.565828 
+L 336.791953 121.354172 
+Q 336.791953 128.554172 343.991953 128.554172 
+z
+" style="fill: #e5eef6; stroke: #527c98; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(353.875781 109.404422)">Resource + water</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(343.991953 119.482453)">constrained scheduler</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 451.760164 111.96 
+Q 469.289145 111.96 485.700093 111.96 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+    <path d="M 482.100093 110.16 
+L 485.700093 111.96 
+L 482.100093 113.76 
+" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <g id="patch_8">
+     <path d="M 483.17625 128.554172 
+L 583.748438 128.554172 
+Q 590.948438 128.554172 590.948438 121.354172 
+L 590.948438 102.565828 
+Q 590.948438 95.365828 583.748438 95.365828 
+L 483.17625 95.365828 
+Q 475.97625 95.365828 475.97625 102.565828 
+L 475.97625 121.354172 
+Q 475.97625 128.554172 483.17625 128.554172 
+z
+" style="fill: #e5eef6; stroke: #527c98; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(483.17625 109.404422)">Simulation accounting</text>
+    <text style="font-size: 9px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(495.894375 119.482453)">Run IDs + tables</text>
+   </g>
+  </g>
+  <g id="text_5">
+   <text style="font-size: 10px; font-family: 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="318.002344" y="14.798437" transform="rotate(-0 318.002344 14.798437)">Inputs → chronological calibration → constrained placement → realized accounting → audit (schematic; no measured values)</text>
+  </g>
+ </g>
+</svg>

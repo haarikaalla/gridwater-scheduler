@@ -1,5 +1,5 @@
 """Rolling-horizon placement with an open-source HiGHS MILP backend."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 import time
 import numpy as np
@@ -33,6 +33,7 @@ class Decision:
     candidates: int
     messages: int = 0
     planned_unserved: int = 0
+    diagnostics: dict = field(default_factory=dict)
 
 
 def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, price, indirect, dt):
@@ -141,6 +142,15 @@ def decide(jobs, sites, caches, policy, env, calibration, now, stop, reserved_it
             a[i, k] = v
     a = a.tocsc()
     lb, ub = np.array(lower), np.array(upper_bounds)
+    negative_rows = [i for i in resource_rows if ub[i] < -1e-8]
+    diagnostic = {'negative_fixed_resource_rows': len(negative_rows),
+                  'minimum_fixed_resource_slack': float(min(ub[resource_rows], default=0)),
+                  'jobs_without_candidates': sum(not any(c.job.id == j.id for c in candidates) for j in jobs)}
+    # All candidate resource coefficients are nonnegative, so no assignment can
+    # repair a negative fixed-load bound. This is exact presolve, not relaxation.
+    if negative_rows:
+        return Decision([], 'fixed-load-infeasible', None, time.perf_counter()-tic,
+                        n, planned_unserved=nj, diagnostics=diagnostic)
     if policy.strategy != 'milp':
         residual = ub[resource_rows].copy()
         if np.any(residual < -1e-8):
@@ -190,4 +200,5 @@ def decide(jobs, sites, caches, policy, env, calibration, now, stop, reserved_it
             return Decision([], 'invalid-incumbent', None, time.perf_counter()-tic,n)
     gap=getattr(result,'mip_gap',None)
     return Decision(selected,statuses.get(result.status,'unknown'),float(gap) if gap is not None else None,
-                    time.perf_counter()-tic,n,planned_unserved=unserved)
+                    time.perf_counter()-tic,n,planned_unserved=unserved,diagnostics=diagnostic)
+

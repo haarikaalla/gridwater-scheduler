@@ -10,6 +10,26 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## Research checkpoint: diagnosis, coefficients and scarcity
+
+The [Steps 1–3 checkpoint](docs/checkpoint-1.md) adds **108 executed development simulations**, a sourced parameter register, published GPU power profiles, verified watershed joins, sensitivity tables and **11 figures in PNG, SVG and PDF**. Existing pilot records are preserved.
+
+**Current finding:** no uncertainty variant demonstrated a matched-service benefit on both synthetic and public development data. The public scenario's conservative bounds rejected all 48 jobs while deterministic scheduling completed them. Published-coefficient alternatives materially changed feasibility, demonstrating model sensitivity rather than proving savings. These are development results, not final held-out evidence.
+
+[Generated results and failure analysis](results/checkpoint-development-v1/REPORT.md) · [Tables](results/checkpoint-development-v1/tables) · [Figures](results/checkpoint-development-v1/figures) · [Parameter sources](evidence/README.md)
+
+![Public development completion, energy and water](results/checkpoint-development-v1/figures/public_comparison.png)
+
+![Verified watershed scores and assumed budget rules](results/checkpoint-development-v1/figures/scarcity_budgets.png)
+
+After installing `requirements-research.lock`, rebuild this checkpoint with:
+
+```bash
+python scripts/rebuild_research.py --output results/checkpoint-rebuild
+```
+
+The project is paused at the requested Step 3 approval checkpoint. The scientific gates are not all passed; see the report's remaining weaknesses before extending the evaluation.
+
 ## What it does
 
 Moving compute to another time or region can lower electricity use or carbon emissions while increasing water consumption. GridWater makes those trade-offs explicit. It forecasts environmental conditions, allocates flexible tasks to available resources, and evaluates the resulting energy, water, deadline and risk outcomes against realized conditions.
@@ -135,3 +155,4 @@ The risk-aware policy completes fewer jobs in that replay. Its lower total consu
 A defensible sustainability conclusion must report energy (kWh), direct and indirect water (L), completed workload, deadline misses, grid/water violations and solver failures together. Compare equivalent service and workload composition, retain idle and transfer accounting, and distinguish synthetic experiments from public-input simulations. Tune on validation data only, keep environmental limits fixed, and evaluate a frozen final method once on held-out data.
 
 **Project takeaway:** GridWater implements and tests techniques for balancing energy, water and grid demand. The current evidence supports a small modeled energy–water improvement for one matched-service baseline comparison and exposes important uncertainty-related failure cases; it does not yet establish reliable savings across real data centers.
+

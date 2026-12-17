@@ -1,0 +1,55 @@
+run_id,reference_run_id,completion_rate,reference_completion_rate,same_completed_jobs,energy_difference_kwh,water_difference_l,interpretation
+synthetic-20__joint__base__base,synthetic-20__deterministic__base__base,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__family-budgets__base__base,synthetic-20__deterministic__base__base,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__rolling-joint__base__base,synthetic-20__deterministic__base__base,0.6041666666666666,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__score-cvar__base__base,synthetic-20__deterministic__base__base,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-21__joint__base__base,synthetic-21__deterministic__base__base,0.4583333333333333,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-21__family-budgets__base__base,synthetic-21__deterministic__base__base,0.3541666666666667,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-21__rolling-joint__base__base,synthetic-21__deterministic__base__base,0.4583333333333333,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-21__score-cvar__base__base,synthetic-21__deterministic__base__base,0.3541666666666667,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-22__joint__base__base,synthetic-22__deterministic__base__base,0.5,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-22__family-budgets__base__base,synthetic-22__deterministic__base__base,0.4583333333333333,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-22__rolling-joint__base__base,synthetic-22__deterministic__base__base,0.4583333333333333,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-22__score-cvar__base__base,synthetic-22__deterministic__base__base,0.4583333333333333,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__base__base,public-development__deterministic__base__base,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__family-budgets__base__base,public-development__deterministic__base__base,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__rolling-joint__base__base,public-development__deterministic__base__base,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__score-cvar__base__base,public-development__deterministic__base__base,0.0,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__pue__1.1,synthetic-20__deterministic__pue__1.1,0.875,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__pue__1.58,synthetic-20__deterministic__pue__1.58,0.7708333333333334,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__wue__0.575,synthetic-20__deterministic__wue__0.575,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__wue__1.725,synthetic-20__deterministic__wue__1.725,0.4166666666666667,0.6458333333333334,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__indirect__0.1,synthetic-20__deterministic__indirect__0.1,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__indirect__2.0,synthetic-20__deterministic__indirect__2.0,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__gpu_kw__0.1,synthetic-20__deterministic__gpu_kw__0.1,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__gpu_kw__0.3,synthetic-20__deterministic__gpu_kw__0.3,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__idle_kw__0.05,synthetic-20__deterministic__idle_kw__0.05,0.6041666666666666,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__idle_kw__0.2,synthetic-20__deterministic__idle_kw__0.2,0.5416666666666666,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__transfer_kwh_per_gb__0.001,synthetic-20__deterministic__transfer_kwh_per_gb__0.001,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__transfer_kwh_per_gb__0.004,synthetic-20__deterministic__transfer_kwh_per_gb__0.004,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__cooling_amplitude__0.0,synthetic-20__deterministic__cooling_amplitude__0.0,0.9375,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__cooling_amplitude__2.0,synthetic-20__deterministic__cooling_amplitude__2.0,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__budget_rule__fixed,synthetic-20__deterministic__budget_rule__fixed,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__budget_rule__reciprocal,synthetic-20__deterministic__budget_rule__reciprocal,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__budget_rule__linear,synthetic-20__deterministic__budget_rule__linear,0.5625,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__published_profile__nominal,synthetic-20__deterministic__published_profile__nominal,0.9375,1.0,False,,,unmatched service; savings comparison withheld
+synthetic-20__joint__published_profile__capped,synthetic-20__deterministic__published_profile__capped,0.9375,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__pue__1.1,public-development__deterministic__pue__1.1,1.0,1.0,True,0.0,0.0,matched identities; exploratory
+public-development__joint__pue__1.58,public-development__deterministic__pue__1.58,1.0,1.0,True,0.0,0.0,matched identities; exploratory
+public-development__joint__wue__0.575,public-development__deterministic__wue__0.575,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__wue__1.725,public-development__deterministic__wue__1.725,0.0,0.7708333333333334,False,,,unmatched service; savings comparison withheld
+public-development__joint__indirect__0.1,public-development__deterministic__indirect__0.1,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__indirect__2.0,public-development__deterministic__indirect__2.0,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__gpu_kw__0.1,public-development__deterministic__gpu_kw__0.1,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__gpu_kw__0.3,public-development__deterministic__gpu_kw__0.3,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__idle_kw__0.05,public-development__deterministic__idle_kw__0.05,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__idle_kw__0.2,public-development__deterministic__idle_kw__0.2,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__transfer_kwh_per_gb__0.001,public-development__deterministic__transfer_kwh_per_gb__0.001,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__transfer_kwh_per_gb__0.004,public-development__deterministic__transfer_kwh_per_gb__0.004,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__cooling_amplitude__0.0,public-development__deterministic__cooling_amplitude__0.0,1.0,1.0,True,-0.0006253333333319233,0.026260037500001943,matched identities; exploratory
+public-development__joint__cooling_amplitude__2.0,public-development__deterministic__cooling_amplitude__2.0,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__budget_rule__fixed,public-development__deterministic__budget_rule__fixed,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__budget_rule__reciprocal,public-development__deterministic__budget_rule__reciprocal,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__budget_rule__linear,public-development__deterministic__budget_rule__linear,0.0,1.0,False,,,unmatched service; savings comparison withheld
+public-development__joint__published_profile__nominal,public-development__deterministic__published_profile__nominal,1.0,1.0,True,0.0,0.0,matched identities; exploratory
+public-development__joint__published_profile__capped,public-development__deterministic__published_profile__capped,1.0,1.0,True,7.105427357601002e-15,1.4210854715202004e-14,matched identities; exploratory

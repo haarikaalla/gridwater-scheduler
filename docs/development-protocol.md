@@ -1,0 +1,16 @@
+# Steps 1–3 development protocol (2026-12-17)
+
+Status: exploratory checkpoint, not the final confirmatory protocol. Do not use this development data as untouched held-out evidence later. Existing pilot and public replay remain historical. The 135-run follow-up mentioned in conversation is not present on upstream main e2626b0; its numbers are not re-created from memory.
+
+Target: joint daily grid/water violation probability 0.05. Completion, completed job identities, GPU-hours, energy, direct/indirect water, cost, failures and coverage are reported together. No savings claim across different completed job sets. A small number of days cannot certify 5% risk. Binomial intervals are descriptive under independence, which consecutive days may violate.
+
+Step 1 development: synthetic seeds 20,21,22 (100 days; training 20 days, calibration through day 80, evaluate last 4 days, 12 jobs/day); public replay starts 2024-03-01, 100 days with same chronological boundaries and 48 task records. Compare deterministic, original joint maximum-score, equal two-family risk budgets, rolling joint calibration with 40 fully observed blocks, and empirical score-CVaR envelope. One change at a time. The original method already has joint calibration without a union bound. Score-CVaR is explicitly a conservative envelope experiment, not a CVaR scheduling optimizer. No selection is promoted without separate validation and untouched tests on both domains. This checkpoint does not run a final held-out test; Step 7 requires a separate committed protocol.
+
+Step 2: construct a parameter/source register and run one-factor endpoint sensitivity using synthetic seed 20 and the public development replay, deterministic and original joint policies. Preserve old coefficient scenarios. A published fleet statistic transferred to hypothetical facilities remains a scenario assumption; do not label it site measurement. Preserve withdrawal/consumption boundaries. Use Zeus V100 power and epoch-time traces as published measurements, not newly measured data and not evidence about unknown Alibaba task models.
+
+Step 3: spatially join NOAA station coordinates (explicit hypothetical site proxies) to official Aqueduct 4.0 baseline annual catchments, require a unique covering polygon and valid score. Missing joins fail closed. Compare fixed, reciprocal B0/(1+s), and linear B0*(1-0.15s) budgets. B0 is an assumed reference allocation, not inferred watershed supply. Report litres and score-weighted direct consumption separately; indirect water has no generating-watershed join.
+
+Retain failures and all variant outcomes. Save configs, input and source hashes, software versions, raw per-run outputs, solver status and generated figures/tables. No raw third-party datasets committed. Stop for the user's approval at the Steps 1–3 checkpoint, clearly distinguishing implemented analysis from gates not scientifically passed.
+
+
+Pre-run amendment: the March 1 start failed weather QC (four consecutive missing CISO hours, maximum allowed fill is three). Use January 2, 100 days, which prepared successfully. This overlaps historical development data and is explicitly NOT held-out evidence. No environmental limits changed.

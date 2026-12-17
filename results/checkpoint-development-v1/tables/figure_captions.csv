@@ -1,0 +1,10 @@
+figure,caption,data
+public_comparison,Public-input development simulation: resource totals must be read beside completion,tables/main_results.csv; run-records.tar.gz unless specified
+completion_tradeoffs,"Development outcomes: circles synthetic, squares public; unmatched service is not savings",tables/main_results.csv; run-records.tar.gz unless specified
+violations,Four-day replay: 95% binomial intervals assume independent days; cannot certify 5% risk,tables/main_results.csv; run-records.tar.gz unless specified
+forecast_diagnosis,Public development forecast bias and bound width; source: tables/conservatism.csv,tables/main_results.csv; run-records.tar.gz unless specified
+sensitivity,"One-factor sensitivity: fixed risk policy, identical scenario per comparator; development only",tables/main_results.csv; run-records.tar.gz unless specified
+published_power,Published Zeus V100 / CIFAR100 ShuffleNetV2 / Adam / batch 1024; not locally measured,tables/main_results.csv; run-records.tar.gz unless specified
+scarcity_budgets,"Verified proxy-point watershed join; allocation rules are assumptions, not watershed supply",tables/main_results.csv; run-records.tar.gz unless specified
+workflow,Inputs → chronological calibration → constrained placement → realized accounting → audit (schematic; no measured values),tables/main_results.csv; run-records.tar.gz unless specified
+architecture,"Research layers: public inputs, forecasting, scheduler, simulator and evidence outputs (schematic; no measured values)",tables/main_results.csv; run-records.tar.gz unless specified
