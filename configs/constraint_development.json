@@ -1,0 +1,20 @@
+{
+  "status": "exploratory development, not final held-out",
+  "alpha": 0.05,
+  "train_end": 480,
+  "calibration_end": 1920,
+  "small_seeds": [20, 21, 22],
+  "large_seeds": [30, 31, 32],
+  "large_jobs": 1000,
+  "stress_seed": 30,
+  "stress_scenarios": ["heatwave", "demand-spike", "forecast-bias", "tight-water", "regional-outage"],
+  "methods": ["deterministic", "variable-joint", "constraint-joint"],
+  "horizon": 12,
+  "public_environment_start_days": [84, 90, 96],
+  "public_trace_start_days": [0, 4, 8],
+  "public_arrival_hours": 24,
+  "public_drain_hours": 8,
+  "public_selection": "all eligible tasks within each contiguous arrival window; no random or hash subsampling",
+  "scope_warning": "successful single-instance GPU tasks <= 2 GPUs and <= 4 hours; not full multi-task jobs, real arrivals or all trace rows",
+  "held_out": false
+}
