@@ -10,6 +10,25 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## Latest development: combined-load calibration and larger replays
+
+**119 additional simulations are complete**, including three public windows with **17,585 eligible tasks**, five stress scenarios, 19 comparator configurations, component ablations and scaling up to **1,000 jobs / 12 regions**. Ten new figure types have PNG, SVG and PDF versions. The original 108-run checkpoint remains below.
+
+The new combined-load calibration restores **48/48 completions versus 0/48** for the old joint bounds in the small public replay, with unchanged limits. Its energy and water totals equal the deterministic streaming baseline; this is service recovery, not additional savings. Empirical public block coverage is only **50% versus a nominal 95%**. The target joint-risk claim and Q1 readiness are **not established**.
+
+[Evidence review and remaining gates](docs/research/evidence-review.md) · [Main results](results/constraint-development-v1/REPORT.md) · [Comparators and ablations](results/extended-development-v1/tables/main_results.csv) · [Statistics](results/development-analysis-v1/tables/statistical_tests.csv) · [Novelty review](docs/research/novelty-review.csv)
+
+![Completion under identical limits](results/constraint-development-v1/figures/completion_calibration.png)
+
+![Controlled scheduler scaling](results/extended-development-v1/figures/controlled_scaling.png)
+
+```bash
+python -m pip install -r requirements-research.lock
+python scripts/rebuild_next_stage.py --output runs/next-stage-rebuild
+```
+
+All new runs are exploratory. Regional bidders are deterministic controllers, not LLM agents. WaterWise is an explicitly documented approximation. No final held-out evaluation or facility measurement is claimed.
+
 ## Research checkpoint: diagnosis, coefficients and scarcity
 
 The [Steps 1–3 checkpoint](docs/checkpoint-1.md) adds **108 executed development simulations**, a sourced parameter register, published GPU power profiles, verified watershed joins, sensitivity tables and **11 figures in PNG, SVG and PDF**. Existing pilot records are preserved.
@@ -28,7 +47,7 @@ After installing `requirements-research.lock`, rebuild this checkpoint with:
 python scripts/rebuild_research.py --output results/checkpoint-rebuild
 ```
 
-The project is paused at the requested Step 3 approval checkpoint. The scientific gates are not all passed; see the report's remaining weaknesses before extending the evaluation.
+This historical checkpoint stopped at Step 3. The later development stage above proceeds with the user’s authorization; scientific gates and final held-out approval remain outstanding.
 
 ## What it does
 

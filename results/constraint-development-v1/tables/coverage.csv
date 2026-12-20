@@ -1,0 +1,46 @@
+run_id,blocks,covered_blocks,coverage,event
+small-synthetic-20__base__deterministic,4,4,1.0,background + PUE + WUE
+small-synthetic-20__base__variable-joint,4,4,1.0,background + PUE + WUE
+small-synthetic-20__base__constraint-joint,4,4,1.0,grid endpoints + WUE
+small-synthetic-21__base__deterministic,4,4,1.0,background + PUE + WUE
+small-synthetic-21__base__variable-joint,4,4,1.0,background + PUE + WUE
+small-synthetic-21__base__constraint-joint,4,4,1.0,grid endpoints + WUE
+small-synthetic-22__base__deterministic,4,2,0.5,background + PUE + WUE
+small-synthetic-22__base__variable-joint,4,2,0.5,background + PUE + WUE
+small-synthetic-22__base__constraint-joint,4,3,0.75,grid endpoints + WUE
+public-small__base__deterministic,4,2,0.5,background + PUE + WUE
+public-small__base__variable-joint,4,2,0.5,background + PUE + WUE
+public-small__base__constraint-joint,4,2,0.5,grid endpoints + WUE
+large-synthetic-30__base__deterministic,4,4,1.0,background + PUE + WUE
+large-synthetic-30__base__variable-joint,4,4,1.0,background + PUE + WUE
+large-synthetic-30__base__constraint-joint,4,4,1.0,grid endpoints + WUE
+large-synthetic-31__base__deterministic,4,4,1.0,background + PUE + WUE
+large-synthetic-31__base__variable-joint,4,4,1.0,background + PUE + WUE
+large-synthetic-31__base__constraint-joint,4,4,1.0,grid endpoints + WUE
+large-synthetic-32__base__deterministic,4,4,1.0,background + PUE + WUE
+large-synthetic-32__base__variable-joint,4,4,1.0,background + PUE + WUE
+large-synthetic-32__base__constraint-joint,4,4,1.0,grid endpoints + WUE
+large-synthetic-30__heatwave__deterministic,4,3,0.75,background + PUE + WUE
+large-synthetic-30__heatwave__variable-joint,4,3,0.75,background + PUE + WUE
+large-synthetic-30__heatwave__constraint-joint,4,3,0.75,grid endpoints + WUE
+large-synthetic-30__demand-spike__deterministic,4,3,0.75,background + PUE + WUE
+large-synthetic-30__demand-spike__variable-joint,4,3,0.75,background + PUE + WUE
+large-synthetic-30__demand-spike__constraint-joint,4,3,0.75,grid endpoints + WUE
+large-synthetic-30__forecast-bias__deterministic,4,3,0.75,background + PUE + WUE
+large-synthetic-30__forecast-bias__variable-joint,4,3,0.75,background + PUE + WUE
+large-synthetic-30__forecast-bias__constraint-joint,4,2,0.5,grid endpoints + WUE
+large-synthetic-30__tight-water__deterministic,4,4,1.0,background + PUE + WUE
+large-synthetic-30__tight-water__variable-joint,4,4,1.0,background + PUE + WUE
+large-synthetic-30__tight-water__constraint-joint,4,4,1.0,grid endpoints + WUE
+large-synthetic-30__regional-outage__deterministic,4,4,1.0,background + PUE + WUE
+large-synthetic-30__regional-outage__variable-joint,4,4,1.0,background + PUE + WUE
+large-synthetic-30__regional-outage__constraint-joint,4,4,1.0,grid endpoints + WUE
+public-window-0__base__deterministic,1,1,1.0,background + PUE + WUE
+public-window-0__base__variable-joint,1,1,1.0,background + PUE + WUE
+public-window-0__base__constraint-joint,1,1,1.0,grid endpoints + WUE
+public-window-1__base__deterministic,1,1,1.0,background + PUE + WUE
+public-window-1__base__variable-joint,1,1,1.0,background + PUE + WUE
+public-window-1__base__constraint-joint,1,1,1.0,grid endpoints + WUE
+public-window-2__base__deterministic,1,1,1.0,background + PUE + WUE
+public-window-2__base__variable-joint,1,1,1.0,background + PUE + WUE
+public-window-2__base__constraint-joint,1,1,1.0,grid endpoints + WUE

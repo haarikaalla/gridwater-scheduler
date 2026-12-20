@@ -1,0 +1,17 @@
+[
+  {
+    "figure": "comparators",
+    "caption": "Default untuned comparators at identical offered work and constraints. WaterWise is explicitly an approximation; oracle knows environments, not future arrivals.",
+    "source": "tables/main_results.csv"
+  },
+  {
+    "figure": "component_ablation",
+    "caption": "Three paired synthetic seeds; published V100 profile transferred to hypothetical jobs. Show each seed; energy changes at unequal completion are not savings.",
+    "source": "tables/main_results.csv"
+  },
+  {
+    "figure": "controlled_scaling",
+    "caption": "Same workloads and point forecasts for dense/streaming coordination; one timing per cell, host-specific. Neither heuristic provides a MILP optimality gap.",
+    "source": "tables/main_results.csv"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "figure": "calibration_coverage",
+    "source": "results/constraint-development-v1/tables/coverage.csv",
+    "caption": "Four nonoverlapping blocks per case; transformed and variable-wise events differ. Descriptive coverage is not a rolling safety guarantee. Point-policy rows show reference joint calibration."
+  },
+  {
+    "figure": "regional_energy",
+    "source": "tables/regional_energy.csv",
+    "caption": "Small public replay: deterministic and combined-load methods complete 48/48; original joint completes 0/48. Idle energy remains counted."
+  }
+]

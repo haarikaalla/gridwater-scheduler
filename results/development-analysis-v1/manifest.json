@@ -1,0 +1,25 @@
+{
+  "status": "post-run exploratory analysis; not confirmatory",
+  "input_manifest_hashes": {
+    "results/constraint-development-v1": "82f793817295464fa70cbf6cd8ecfb63cd94052984689ddf7add63af8fe392c2",
+    "results/extended-development-v1": "b9ebd775f47b42b88fa0f591249c9288c87b3cd75490cc23b406dabf5345ca78"
+  },
+  "script_sha256": "c9fa97000d69de7e6b9d6b35814ccd3356cbfa9c68dca5ddd9fe54d5185efadf",
+  "simulation_runs": 119,
+  "inference_caveat": "Only three paired synthetic seeds. Bootstrap intervals and sign-flip tests are descriptive; no independent public seed replication or confirmatory claim.",
+  "artifacts": {
+    "figures/regional_energy.pdf": "5bc7ff13bad10223e48ca9549398449dbdabab8782cc22a1ebb473addb9a81eb",
+    "figures/regional_energy.svg": "6275c96f6dedbcf9afb19a5018bff2ebda67ce695c5d7b9b9acc2b3cc4ed6099",
+    "figures/calibration_coverage.pdf": "19e2ed6a7d8b52e4ff84d6a4d4a02e1c74bb4e805cc715b0d3c44091dad94285",
+    "figures/calibration_coverage.svg": "6d7daad236835bd299af09afe88548019511850c22a91d7ecfdb9e7b66e97fec",
+    "figures/calibration_coverage.png": "2b2bf3a7426ea7f94ec1653bb4935d12fef0506e7e7aa159759e52bd5c3fead8",
+    "figures/captions.json": "457d1782daa47fcc2de849ac1c184ab0ed93b8cb28fcedabf026e4d29a199a75",
+    "figures/regional_energy.png": "947b9acaee2613eb091a3ba6fd9e3d4c85b24859a3a209c461c02b2ba7c2cd10",
+    "tables/statistical_tests.tex": "578970768c7abaf44db542df957b5c6d73770778c370f57f040b30372423b966",
+    "tables/matched_service.csv": "b21b3b10a76abe94e29724fbb8e9bd4902c9d489b768d4c1a44ab3afc8bb671b",
+    "tables/scaling_parity.csv": "0b8799007759d0c1c371fae39d851e585a850072f3dd93510be8a5cc08e00985",
+    "tables/regional_energy.csv": "3d19e2e3ee4be856d2f2d4f9f3745d4f057c951783f7c54a07cc90649610f4b6",
+    "tables/statistical_tests.csv": "fa7741dad30f31186fdf88cd3e21d777f3c6cbe811d8b3078d61cc641add744f",
+    "tables/runtimes.csv": "293338d9f779769bcfa6b2ede34cb5a643e7e348570ffbe2f4a7ae63f9c8999f"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "status": "exploratory, not final held-out",
+  "alpha": 0.05,
+  "train_end": 480,
+  "calibration_end": 1920,
+  "comparator_cases": [
+    "synthetic-20",
+    "public-small"
+  ],
+  "ablation_seeds": [
+    20,
+    21,
+    22
+  ],
+  "scaling_jobs": [
+    100,
+    500,
+    1000
+  ],
+  "scaling_regions": [
+    3,
+    6,
+    12
+  ],
+  "scaling_seed": 40,
+  "tuning": "none; existing default weights; same horizon12, known runtimes, capacity and limits",
+  "oracle": "perfect environmental forecasts only; no future arrivals; MILP may time out",
+  "ablation": "published-profile hypothetical workloads; less-frequent replanning is not complete removal"
+}

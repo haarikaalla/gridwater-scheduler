@@ -16,3 +16,7 @@
 The 2011 NREL report has a different median (198 US gal/MWh); this checkpoint explicitly uses the **2012** table. Conversion is US gal/MWh × 3.785411784 / 1000 = L/kWh. Cooling energy is already included in PUE and is not added again. Direct consumption is WUE × IT energy; indirect consumption is electricity-water intensity × facility energy. Withdrawal is a separate quantity and is never added to consumption.
 
 Published AWS withdrawal-style WUE is not substituted into the consumptive-water field. Unmeasured idle, network, cooling response, prices and capacity values remain explicitly assumed. Sensitivity endpoints are labelled as assumed when a published range is unavailable.
+
+## Additional verification, 20 December 2026
+
+Alibaba GPU2020 [directory licence](https://github.com/alibaba/clusterdata/blob/master/cluster-trace-gpu-v2020/LICENSE) was verified as CC BY 4.0, Git blob `a2c95fc1559c88a47f83793422c3fc20424e1f21`. Attribution: Alibaba Cluster Trace Program, GPU v2020. The new replay transforms successful single-instance task starts, durations and requested resources; filters, rounding, inferred deadlines and hypothetical sites are documented. Raw source archives are not redistributed. The official licence is not inferred from the repository root.

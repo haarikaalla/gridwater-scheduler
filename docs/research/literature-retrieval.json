@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-12-20",
+  "novelty_established": false,
+  "warning": "Retrieval is not equivalent to full review. Exact review extent is in novelty-review.csv.",
+  "retrieved_fulltext_hashes": {
+    "zeus.pdf": "90bdc9e84d3189b2573f7218e47e8d244233865b064bc9a2a5fc2506102516a4",
+    "wace.pdf": "c891d8ec0a876dfe6485f2465223d4942bd4e2f35cb5aa3b8621b1ffc496292e",
+    "dro.html": "de2374082b545e33b9d14761ffe9977b24afbef32385045fe84fdec039c9be0f",
+    "cfe.html": "5e60ee2e88ed20a3814f470e00ff2a29c896c99f15e2a68490a0d4c26d137d71",
+    "decarbonization.html": "5b75401d23959cb95384e95ae371afea6fc6bf9abec26478eb30ab4e96b63aa2",
+    "waterwise.html": "9c6e0c44b22d53759f75d6888aaece9c48d2c0aa28fb2669c725ad2016c61e4a"
+  }
+}
