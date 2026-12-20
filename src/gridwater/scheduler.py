@@ -70,6 +70,9 @@ def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, pr
                              + policy.delay_weight*delay + policy.grid_weight*grid_exposure)
                     result.append(Candidate(job, r, start, end, start+load, mode.name,
                                             it, hit, transfer_gb, transfer_kwh, score, parts))
+    if policy.objective == 'waterwise-strict-approx':
+        from .waterwise_approx import apply_objective
+        apply_objective(result, sites)
     return result
 
 

@@ -107,8 +107,11 @@ class Policy:
     water_target_l: float | None = None
     max_site_it_kwh: float | None = None
     replan_every: int = 1
+    objective: str = 'weighted'
 
     def __post_init__(self):
+        if self.objective not in ('weighted', 'waterwise-strict-approx'):
+            raise ValueError('Unknown objective')
         if self.horizon < 1 or self.replan_every < 1 or self.time_limit <= 0:
             raise ValueError("Invalid horizon, interval or time limit")
         if self.risk not in ('point', 'joint', 'robust', 'oracle'):
