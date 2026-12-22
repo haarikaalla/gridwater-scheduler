@@ -1,0 +1,6 @@
+method,episodes,completed,completion_rate,mean_energy_kwh_saving_pct,mean_water_l_saving_pct,mean_carbon_kg_saving_pct,mean_delay_h,carbon_harm_episodes,energy_harm_episodes,water_harm_episodes
+immediate-nominal,108,108,1.0,0.0,0.0,0.0,0.0,0,0,0
+carbon-window-nominal,108,108,1.0,-54.72201872878808,-54.72201872878808,-46.119143233056,2.6666666666666665,54,50,50
+lifecycle-carbon-nominal,108,108,1.0,-2.422589370805721,-2.422589370805721,0.7783371469627037,1.125,12,9,9
+immediate-capped,108,108,1.0,33.67072729448229,33.670727294482305,33.690979319973025,0.0,0,0,0
+joint-budget-capped,108,108,1.0,32.76819399947622,32.768193999476225,34.687755278490265,0.9768518518518519,0,0,0

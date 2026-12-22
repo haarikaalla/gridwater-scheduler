@@ -11,3 +11,8 @@ The pilot was run using the exact package source hashes in each manifest.
 Numerical tolerances and alternate optimal MILP solutions can produce small
 platform differences. Runtime values are machine-specific. Read
 `docs/validation.md` before interpreting lower consumption from rejected work.
+
+
+## Whole-run footprint extension
+
+The [lifecycle-development-v1 report](lifecycle-development-v1/REPORT.md) adds 540 simulated single-job reservations from 108 matched-work episodes, with archived public NESO carbon input snapshots, published Zeus profiles and explicit assumed coefficients. [Tables](lifecycle-development-v1/tables) and [figures](lifecycle-development-v1/figures) distinguish energy, direct/indirect consumptive water and carbon. These records are separate from the earlier always-on fleet model and are not measured facility savings. See [measurement-readiness-v1](measurement-readiness-v1/status.json) for the unsuccessful local measurement check.

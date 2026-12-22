@@ -10,6 +10,33 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## Whole-run energy, water and carbon research extension
+
+GridWater extends the questions in [EcoSchedAI, Alla et al. (2026)](https://doi.org/10.1007/s44163-026-02022-4): **does a lower-carbon execution window still help after counting waiting energy, cooling water and the power–runtime trade-off?** Existing fleet algorithms and result archives are retained.
+
+**540 additional matched-work simulations** compare five methods across public Great Britain carbon windows in January, April and July 2024. Each method completes every episode within its deadline. The new optional measurement bridge supports read-only NVIDIA power sampling; no local hardware savings measurement has been obtained.
+
+| Method | Mean energy reduction | Mean modeled water reduction | Mean carbon reduction |
+|---|---:|---:|---:|
+| Carbon-window delay, nominal power | −54.72% | −54.72% | −46.12% |
+| Whole-run carbon scheduling, nominal power | −2.42% | −2.42% | 0.78% |
+| Immediate power capping | 33.67% | 33.67% | 33.69% |
+| Joint-budget scheduling with power capping | 32.77% | 32.77% | 34.69% |
+
+Reference: immediate nominal execution. Negative reduction means an increase. These are **simulated allocated-device outcomes**, not measured data-center savings. Most gains come from a published V100 power-cap profile. Constant water coefficients make water proportional to energy; they do not validate a real geographic water trade-off. The joint method adds only about **1.00 percentage point** of carbon reduction over immediate capping, with slightly higher energy/water. Novelty, broad generalization and Q1 readiness remain unestablished.
+
+[Research rationale and evidence boundaries](docs/research/ecoschedai-extension.md) · [Generated report](results/lifecycle-development-v1/REPORT.md) · [Results tables](results/lifecycle-development-v1/tables) · [Figures](results/lifecycle-development-v1/figures) · [Measurement guide](docs/measurement/README.md) · [Protocol](docs/research/lifecycle-protocol.md)
+
+![Matched-work energy, water and carbon comparison](results/lifecycle-development-v1/figures/energy_water_carbon.png)
+
+Rebuild from the archived public source snapshots (after installing `requirements-research.lock`):
+
+```bash
+python scripts/rebuild_lifecycle_study.py --source-root results/lifecycle-development-v1/sources --output runs/lifecycle-rebuild
+```
+
+The command verifies/downloads the pinned published power profile, executes the replays, creates CSV/LaTeX and PNG/SVG/PDF outputs, then audits source integrity, deadlines, equal nominal work and causal decisions. It never runs a final held-out study. Regional coordination and the new budget checks are deterministic optimization modules; adding an agent framework is not treated as scientific novelty.
+
 ## Latest development: combined-load calibration and larger replays
 
 **119 additional simulations are complete**, including three public windows with **17,585 eligible tasks**, five stress scenarios, 19 comparator configurations, component ablations and scaling up to **1,000 jobs / 12 regions**. Ten new figure types have PNG, SVG and PDF versions. The original 108-run checkpoint remains below.

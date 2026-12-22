@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from gridwater.lifecycle import Reservation,footprint,causal_day_forecast
+from gridwater.lifecycle import Reservation,footprint,causal_day_forecast,select
 from gridwater.carbon_feed import normalize
 
 
@@ -34,6 +34,19 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):normalize({'data':rows*2},rows[0]['from'],rows[0]['to'])
         rows[0]['intensity']['actual']=None
         with self.assertRaises(ValueError):normalize({'data':rows},rows[0]['from'],rows[0]['to'])
+
+    def test_joint_budget_selects_equal_work_within_limits(self):
+        cfg={'nominal_training_hours':1.,'maximum_delay_hours':2.,'delay_step_hours':.5,
+             'deadline_hours':4.,'pue':1.1,'consumptive_wue_l_per_it_kwh':1.15,
+             'indirect_consumption_l_per_facility_kwh':.7}
+        profiles=[{'power_limit':250,'average_power':200.,'slowdown':1.},
+                  {'power_limit':125,'average_power':100.,'slowdown':1.5}]
+        forecast=np.full(96,.4)
+        _,reference=select('immediate-nominal',24,forecast,profiles,.1,cfg)
+        chosen,outcome=select('joint-budget-capped',24,forecast,profiles,.1,cfg)
+        self.assertEqual(chosen.mode,'125W');self.assertEqual(chosen.start_h,24)
+        self.assertEqual(chosen.end_h,25.5)
+        for key in ['energy_kwh','water_l','carbon_kg']:self.assertLess(outcome[key],reference[key])
 
     def test_invalid_input(self):
         with self.assertRaises(ValueError):footprint(Reservation(0,0,1,1,0),[float('nan')]*2)

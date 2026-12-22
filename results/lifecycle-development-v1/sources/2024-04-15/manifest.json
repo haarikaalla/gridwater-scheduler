@@ -1,0 +1,14 @@
+{
+  "source_url": "https://api.carbonintensity.org.uk/intensity/2024-04-15T00:00Z/2024-04-17T00:00Z",
+  "source": "NESO Carbon Intensity API, Great Britain",
+  "licence": "CC BY 4.0",
+  "licence_source": "https://api.carbonintensity.org.uk/",
+  "requested_start": "2024-04-15T00:00Z",
+  "requested_end": "2024-04-17T00:00Z",
+  "retrieved_utc": "2026-12-22T17:14:10.843224+00:00",
+  "retrieval_mode": "network",
+  "source_sha256": "12f314915be99a01ea97212015cd37d8cd81d4ec97cd0fbab02decd7047cf763",
+  "intervals": 96,
+  "scope": "grid generation carbon estimate; not device or facility measurement",
+  "forecast_issuance_verified": false
+}

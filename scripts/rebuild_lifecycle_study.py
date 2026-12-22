@@ -7,7 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
 import numpy as np
 from gridwater.carbon_feed import normalize
 from gridwater.lifecycle import footprint,causal_day_forecast,select
-from gridwater.data import sha256
+from gridwater.data import sha256,download
 from gridwater.experiment import write_csv
 from capture_carbon_snapshot import capture
 from rebuild_checkpoint import profiles,latex_table
@@ -17,8 +17,12 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--source-root');a=p.parse_args()
     out=Path(a.output)
     if out.exists():raise ValueError('Use a fresh output directory')
-    for x in [out,out/'sources',out/'tables',out/'figures']:x.mkdir()
+    for x in [out,out/'sources',out/'tables',out/'figures']:x.mkdir(parents=True)
     cfg=json.loads(Path('configs/lifecycle_development.json').read_text());(out/'config.json').write_text(json.dumps(cfg,indent=2))
+    profile_source=next(r for r in json.loads(Path('evidence/downloads.json').read_text()) if r['file']=='zeus-summary_power_v100.csv')
+    profile_path=Path('data/raw')/profile_source['file']
+    if not profile_path.exists():download(profile_source['url'],profile_path,profile_source['sha256'])
+    if sha256(profile_path)!=profile_source['sha256']:raise ValueError('Published power profile checksum mismatch')
     manifest={'status':cfg['status'],'run_kind':'simulated single-job dedicated reservations with public carbon inputs',
       'source_hashes':{str(x):sha256(x) for x in [Path(__file__),Path('src/gridwater/lifecycle.py'),Path('src/gridwater/carbon_feed.py'),Path('configs/lifecycle_development.json'),Path('docs/research/lifecycle-protocol.md')]},
       'profile_sha256':sha256('data/raw/zeus-summary_power_v100.csv'),'failures':[]}
@@ -72,6 +76,8 @@ def main():
                         'energy_harm_episodes':sum(r['energy_kwh_worse_than_reference'] for r in rr),
                         'water_harm_episodes':sum(r['water_l_worse_than_reference'] for r in rr)})
     write_csv(out/'tables/method_summary.csv',summary);latex_table(out/'tables/method_summary.tex',summary)
+    from summarize_lifecycle import summarize
+    summarize(out)
     seasonal=[]
     for day in cfg['source_windows']:
         for method in cfg['methods']:
@@ -120,6 +126,8 @@ def main():
         artifacts={str(x.relative_to(out)):sha256(x) for x in out.rglob('*') if x.is_file() and x.name!='manifest.json'},
         source_manifests={str(x.relative_to(out)):sha256(x) for x in (out/'sources').glob('*/manifest.json')})
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2))
+    from audit_lifecycle_study import audit
+    audit(out)
     print(json.dumps(summary,indent=2))
 
 if __name__=='__main__':main()
