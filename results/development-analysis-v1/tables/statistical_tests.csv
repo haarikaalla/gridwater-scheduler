@@ -1,0 +1,3 @@
+comparison,metric,n_pairs,mean_difference,bootstrap_low,bootstrap_high,paired_dz,exact_signflip_p,holm_p
+constraint-joint minus variable-joint,completion_rate,3,0.007999999999999998,0.0,0.022999999999999993,0.6153846153846154,0.5,1
+constraint-joint minus variable-joint,joint_day_violation_rate,3,0.0,0.0,0.0,,1.0,1

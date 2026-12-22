@@ -1,0 +1,13 @@
+{
+  "status": "unavailable",
+  "requested_seconds": 2.0,
+  "interval_seconds": 1.0,
+  "device_index": 0,
+  "recorded_utc": "2026-12-22T17:14:43.145212+00:00",
+  "actuation": false,
+  "scope": "GPU device only; no water or facility meter",
+  "source": "NVIDIA NVML via optional nvidia-ml-py binding",
+  "error_type": "ModuleNotFoundError",
+  "reason": "No module named 'pynvml'",
+  "valid_energy_measurement": false
+}

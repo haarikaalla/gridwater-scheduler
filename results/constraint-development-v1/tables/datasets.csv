@@ -1,0 +1,4 @@
+case,offered_tasks,environment_start_hour,environment_stop_hour,trace_start_seconds,arrival_hours,regions,selection,licence,source_sha256
+public-window-0,5774,2016,2048,1081646.0,24,3,"all eligible tasks, no subsampling",CC BY 4.0,cd1d6dc3215d2a8607ccf6b6dd952b5db776df86926c73259fea7c1499ac40e5
+public-window-1,4762,2160,2192,1427246.0,24,3,"all eligible tasks, no subsampling",CC BY 4.0,cd1d6dc3215d2a8607ccf6b6dd952b5db776df86926c73259fea7c1499ac40e5
+public-window-2,7049,2304,2336,1772846.0,24,3,"all eligible tasks, no subsampling",CC BY 4.0,cd1d6dc3215d2a8607ccf6b6dd952b5db776df86926c73259fea7c1499ac40e5

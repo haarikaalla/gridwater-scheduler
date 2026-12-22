@@ -107,13 +107,16 @@ class Policy:
     water_target_l: float | None = None
     max_site_it_kwh: float | None = None
     replan_every: int = 1
+    objective: str = 'weighted'
 
     def __post_init__(self):
+        if self.objective not in ('weighted', 'waterwise-strict-approx'):
+            raise ValueError('Unknown objective')
         if self.horizon < 1 or self.replan_every < 1 or self.time_limit <= 0:
             raise ValueError("Invalid horizon, interval or time limit")
         if self.risk not in ('point', 'joint', 'robust', 'oracle'):
             raise ValueError("Unknown risk mode")
-        if self.strategy not in ('milp', 'fcfs', 'edf', 'round-robin', 'cooperative', 'independent'):
+        if self.strategy not in ('milp', 'fcfs', 'edf', 'round-robin', 'cooperative', 'independent', 'streaming-cooperative', 'streaming-independent'):
             raise ValueError("Unknown placement strategy")
         for x in (self.energy_weight, self.water_weight, self.carbon_weight, self.cost_weight, self.grid_weight, self.delay_weight):
             if not np.isfinite(x) or x < 0:
@@ -121,3 +124,4 @@ class Policy:
         for x in (self.water_target_l, self.max_site_it_kwh):
             if x is not None and (not np.isfinite(x) or x < 0):
                 raise ValueError("Budgets must be finite/nonnegative")
+

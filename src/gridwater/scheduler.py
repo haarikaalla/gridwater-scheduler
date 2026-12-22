@@ -40,7 +40,7 @@ def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, pr
     result = []
     for job in jobs:
         for r, site in enumerate(sites):
-            if policy.strategy == 'independent' and r != job.home:
+            if policy.strategy in ('independent', 'streaming-independent') and r != job.home:
                 continue
             hit = policy.cache and caches[r].contains(job.cache_key, job.model_gb)
             load = 0 if hit or job.model_gb == 0 else math.ceil(job.model_gb/site.load_gb_per_slot)
@@ -70,6 +70,9 @@ def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, pr
                              + policy.delay_weight*delay + policy.grid_weight*grid_exposure)
                     result.append(Candidate(job, r, start, end, start+load, mode.name,
                                             it, hit, transfer_gb, transfer_kwh, score, parts))
+    if policy.objective == 'waterwise-strict-approx':
+        from .waterwise_approx import apply_objective
+        apply_objective(result, sites)
     return result
 
 
@@ -87,6 +90,11 @@ def decide(jobs, sites, caches, policy, env, calibration, now, stop, reserved_it
         def past(a):
             return seasonal_forecast(a[:now, :, None], horizon, env.slots_per_day)[:, :, 0]
         carbon, price, indirect = map(past, (env.carbon_kg_per_kwh, env.price_per_kwh, env.indirect_l_per_kwh))
+    if policy.strategy in ('streaming-cooperative', 'streaming-independent'):
+        from .coordination import streaming_decide
+        return streaming_decide(jobs, sites, caches, policy, env, calibration, now, stop,
+                                reserved_it, reserved_gpu, reserved_memory, used_water, used_it,
+                                point, upper, carbon, price, indirect)
     candidates = make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon,
                                  price, indirect, env.slot_hours)
     n, nj = len(candidates), len(jobs)
@@ -108,9 +116,15 @@ def decide(jobs, sites, caches, policy, env, calibration, now, stop, reserved_it
     dt = env.slot_hours
     for r, site in enumerate(sites):
         fixed = reserved_it[h_slice, r] + site.idle_kw
+        domain = hasattr(calibration, 'load_max') and policy.risk in ('joint', 'robust')
+        if domain and np.any(fixed < calibration.load_min[r]-1e-8):
+            raise ValueError('Fixed load below calibrated domain')
         for h in range(horizon):
             t = now+h
             active = {k: c for k, c in enumerate(candidates) if c.region == r and c.start <= t < c.end}
+            if domain:
+                add({k: c.it_kw[h] for k, c in active.items()}, -np.inf,
+                    calibration.load_max[r]-fixed[h], True)
             add({k: c.job.gpus for k, c in active.items()}, -np.inf,
                 site.gpus-reserved_gpu[t, r], True)
             add({k: c.job.memory_gb for k, c in active.items()}, -np.inf,

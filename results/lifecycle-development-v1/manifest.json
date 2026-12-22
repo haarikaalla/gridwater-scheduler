@@ -1,0 +1,54 @@
+{
+  "status": "exploratory public-input microbenchmark; not final held-out",
+  "run_kind": "simulated single-job dedicated reservations with public carbon inputs",
+  "source_hashes": {
+    "/workspace/scratch/c5c6bfd7eb05/gridwater-scheduler/scripts/rebuild_lifecycle_study.py": "7d12c18572f3c9b90be1bee1bf07654be1f1c9b171ab05cd6a595ad9045f9cfa",
+    "src/gridwater/lifecycle.py": "4cff64e3e520479ec3b990fd555e434f03dc380c84c3a078beb96007f9706b3b",
+    "src/gridwater/carbon_feed.py": "9a39d96a2d70f9790876832a7cf2955c13baf429f9b87033da2fb06984a360cc",
+    "configs/lifecycle_development.json": "ab6ef2ac9f1438cc274f513f4c914994f0d909c297624eb54a1f1b47df1db79d",
+    "docs/research/lifecycle-protocol.md": "e8709b2d56ee2c769023b37bb3ae8170b58f8ab4f0a8aada0a96fe8719d46493"
+  },
+  "profile_sha256": "f0b066dd1a451bd78f730e001ac3a7c411979bc7f0846f12c1a9fb604aa90628",
+  "failures": [],
+  "completed_runs": 540,
+  "matched_episodes": 108,
+  "artifacts": {
+    "config.json": "43841f03f94fca7a8acdd73edaafe35905c9236ee30f2774df9e72b6c432f9a0",
+    "REPORT.md": "29f3087db58f6ab2799df1be6b01381782750564f710d3438cd486f892273890",
+    "run_records.jsonl": "983f57aba107fc7d7681d625b8ffc7157e27d1ea12cdcd1d9f84c521bd98cf8d",
+    "figures/standby_sensitivity.pdf": "2f47d67a663ea461c391d5a85f2d22e51e4f0a97be1897ed0c9357b1b1bf74c6",
+    "figures/energy_water_carbon.png": "fa619ff65b37c53eee529c7bc22f00a593c52a2e24b2b94d0718b14caf66c447",
+    "figures/energy_water_carbon.pdf": "964fbd0157375276bad55e54b12f605202b82e1b26f9de4b942cf017ec20b443",
+    "figures/standby_sensitivity.svg": "f36d4dd322b53ce40d51ba337bfa5aa1075f39ac3d1035d914d1a2e2c2014bf5",
+    "figures/seasonal_carbon.pdf": "fb31a6d7f4aad12053165bd5bcb59d79e1b7f592d3f747ed33677e98b88d29bd",
+    "figures/standby_sensitivity.png": "9d88a7e3b7f2ea75ef4e83229096c49fcc918787338cf0957baa473afb702f8a",
+    "figures/seasonal_carbon.svg": "934973fcf6150d2a2e95d4adb286d5d5a1072a99459b0e1ab25559a248923c0b",
+    "figures/seasonal_carbon.png": "29288c7f7f0a9b7400499d2c290ea79d4a18e6c2ac1f2821bdde1591c97dbec5",
+    "figures/energy_water_carbon.svg": "7fb37ed9ec5dd2f6839fa904878a3211caf6ab8ad7f3931eab70e1e0a915168b",
+    "figures/captions.json": "3c0f143561468d142bb766693b9668981341c85d2e809a613645906374de6a2d",
+    "tables/main_results.csv": "d36bcf2891c05e51666b91ead160eb85fa67b302a533f73791bf843c5f7feb73",
+    "tables/power_profiles.csv": "51b84be07d178928dda0ec6676add935520533da27eaeada1eee0d97f1674e8d",
+    "tables/method_summary.tex": "b46dd93a552720e390e3d1b135242d82dc05808c8c6b199f9bc50da4e8da6068",
+    "tables/method_summary.csv": "9f294cee79a39ccdfbb8d5ab8f32d9551215cf3fb5514a8d4b01f3325ad9fc44",
+    "tables/seasonal_summary.csv": "703c69e3cae24487d23a8cd2e674b29ec51d2d1b0fec74c31a3df4486ebb4916",
+    "sources/2024-01-15/response.json": "57266acacc06d4de2343c60fe49c078948607e5c64fca51d10b6a6c48cd0730c",
+    "sources/2024-01-15/normalized.json": "33ea081ff8cc476fd87623f461cb051ef100975176881c6db2a5035423f659ee",
+    "sources/2024-04-15/response.json": "12f314915be99a01ea97212015cd37d8cd81d4ec97cd0fbab02decd7047cf763",
+    "sources/2024-04-15/normalized.json": "a1ec3c5a92faf343d1f9eeb632e678f8b8051b68d48034fc5b35c23fe05cf61a",
+    "sources/2024-07-15/response.json": "9b9dae2ece468f140e6e63c4f43149684cd855b952a9d57023213f0d6626704e",
+    "sources/2024-07-15/normalized.json": "b6244c21256ff4a0f03199198fe91cc087c38719f6d47f91c93f1eced7958483",
+    "tables/absolute_footprints.csv": "30d1609c0fcc0d1fe0c7f3268ccba0d2207eb104bc86a441347d45e382175f15",
+    "tables/absolute_footprints.tex": "e69a6ed6bc5ba83d7c77d9eccfe4840beffdda65522be2b113b584662070aab0"
+  },
+  "source_manifests": {
+    "sources/2024-01-15/manifest.json": "b68bc9275efde20b2d2cae6433d63c0fecf0a2567323cac3906a68381ef2c43f",
+    "sources/2024-04-15/manifest.json": "51e0acdf84fe631a2dcc10e52b979921b56d4bb536019c6e71ac26390274f071",
+    "sources/2024-07-15/manifest.json": "b294295fee7dcffa9cb00ae0baf82b19ba115a22b98629a0107a9f0e4450ac7a"
+  },
+  "postprocessing": {
+    "script": "scripts/summarize_lifecycle.py",
+    "sha256": "6eba5476e0bdba30634a4b1131415dd0c1a8263ed40266b399b3ef521d549c42",
+    "input": "tables/main_results.csv",
+    "operation": "per-method arithmetic means; no new simulations"
+  }
+}
