@@ -1,0 +1,13 @@
+# Whole-run footprint development protocol
+
+Registered before the new runs. These experiments extend the prior development evidence and do not consume a final held-out evaluation.
+
+Question: can scheduling minimize total allocated operational carbon while respecting energy, water and deadline budgets relative to immediate execution, including standby energy while the device is reserved? A lower execution-time carbon intensity alone is not the success criterion.
+
+Fetch the official NESO Great Britain national half-hourly series for two days beginning 2024-01-15, 2024-04-15 and 2024-07-15. Preserve returned bytes, exact requested boundaries, SHA-256, retrieval time and CC BY 4.0 attribution. Require continuous actual-value coverage within each requested 48-hour window; reject missing, duplicate or unparseable data. API `actual` is estimated from metered generation, not our facility measurement. Do not use retrospective API forecast fields as if their issuance time had been verified. Instead, use previous-day persistence using only values available before each job arrival.
+
+Run the fixed JSON configuration: three seasonal windows, 12 arrivals on each second day, three standby assumptions and five policies = 540 single-job replays. All policies finish the same nominal work within eight hours. The Zeus V100 power/time curve is published measurement transferred to a hypothetical one-hour workload; extrapolation is assumed. Each episode has a dedicated device reserved while waiting and released on completion. This allocation is distinct from the original simulator's always-on fleet and must not be added to its idle energy.
+
+Primary descriptive metrics: complete allocated energy, carbon, consumptive water, waiting energy, completion, delay, and reversals where forecast improvements become realized harm. Compare within each identical arrival/date/standby episode. Report all candidate decisions and baseline-relative changes. The joint-budget policy admits only candidates with predicted energy, water and carbon no larger than the immediate nominal reference, then minimizes predicted carbon. It is a deterministic finite-candidate constrained optimizer, not a learned or LLM agent. A forecast feasibility check is not a realized safety guarantee.
+
+The current microbenchmark uses constant published PUE/WUE and an explicitly transferred NGCC water factor. Water and energy are consequently proportional; this experiment does not demonstrate a realistic geographic water-energy trade-off. Do not pool overlapping episodes into independent statistical evidence or report a final hypothesis test. Preserve failed downloads/runs. No method is promoted based on this study. Novelty requires review beyond this application-level extension.

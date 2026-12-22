@@ -1,0 +1,19 @@
+{
+  "status": "exploratory public-input microbenchmark; not final held-out",
+  "source_windows": ["2024-01-15", "2024-04-15", "2024-07-15"],
+  "arrivals_hours_second_day": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+  "standby_kw": [0.0, 0.02, 0.1],
+  "nominal_training_hours": 1.0,
+  "deadline_hours": 8.0,
+  "maximum_delay_hours": 6.0,
+  "delay_step_hours": 0.5,
+  "pue": 1.1,
+  "consumptive_wue_l_per_it_kwh": 1.15,
+  "indirect_consumption_l_per_facility_kwh": 0.77600941572,
+  "methods": ["immediate-nominal", "carbon-window-nominal", "lifecycle-carbon-nominal", "immediate-capped", "joint-budget-capped"],
+  "forecast": "previous-day persistence, fixed at arrival; source historical forecasts are not used",
+  "allocation": "one dedicated device reserved from arrival to completion then released; not fleet-wide energy",
+  "power_profile": "published Zeus V100 CIFAR100 ShuffleNetv2 Adam batch1024; linear runtime transfer is assumed",
+  "water_boundary": "published scenario factors, not measured Great Britain facility or generator mix",
+  "tuning": "none; fixed parameters before runs; future observed carbon only for evaluation"
+}
