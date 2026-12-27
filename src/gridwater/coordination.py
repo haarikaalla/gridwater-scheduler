@@ -10,7 +10,7 @@ import numpy as np
 def streaming_decide(jobs, sites, caches, policy, env, calibration, now, stop,
                      reserved_it, reserved_gpu, reserved_memory, used_water, used_it,
                      point, upper, carbon, price, indirect):
-    from .scheduler import Decision, make_candidates
+    from .scheduler import Decision, make_candidates, terminal_day_water_tail
     tic = time.perf_counter()
     h = min(policy.horizon, stop-now)
     sl = slice(now, now+h)
@@ -26,7 +26,8 @@ def streaming_decide(jobs, sites, caches, policy, env, calibration, now, stop,
     days = sorted(set(t//env.slots_per_day for t in range(now, now+h)))
     masks = [np.arange(now, now+h)//env.slots_per_day == d for d in days]
     water_left = np.array([[s.daily_water_l-used_water.get((r,d),0)-
-                           np.sum(fixed[m,r]*upper[m,r,2])*dt
+                           np.sum(fixed[m,r]*upper[m,r,2])*dt-
+                           terminal_day_water_tail(env, policy, now, stop, reserved_it, s, r, d, h, point, upper, calibration)
                            for d,m in zip(days,masks)] for r,s in enumerate(sites)])
     energy_left = (np.full(len(sites),np.inf) if policy.max_site_it_kwh is None else
                    policy.max_site_it_kwh-used_it-np.sum(reserved_it[sl],axis=0)*dt)

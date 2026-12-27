@@ -10,6 +10,40 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## End-to-end reliability upgrade (v1)
+
+This release completes the core reliability engineering gaps identified in the earlier development checkpoints while keeping all prior archives untouched:
+
+- **Pluggable strictly causal forecasters** (`src/gridwater/forecasting.py`): `seasonal_naive`, `seasonal_mean`, `seasonal_ewma`, and damped `residual_ar1` (verified poison-immune). On 10 fresh paired seeds (`100–109`, 14 test days each), `seasonal_mean` cuts base MAE by **23.5%** (`0.1441 → 0.1102`), while `residual_ar1` is best under `heatwave` (**−16.2% MAE**) and `demand-spike` (**−9.1% MAE**).
+- **Stateless Adaptive Conformal Inference (ACI) combined-load calibrator** (`src/gridwater/adaptive_calibration.py`): combines affine endpoint envelopes with causal ACI (Gibbs & Candès 2021, prior art), horizon-matched calibration blocks (`12h`), and sliding windows.
+- **Terminal day-end water reservation** (`Policy.reserve_terminal_water=True` in `scheduler.py` / `coordination.py`): reserves forecast idle + running water through the end of each touched calendar day so early jobs cannot steal late-day idle budgets.
+- **Runtime uncertainty & overrun handling** (`Job.actual_duration`, `Policy.runtime_buffer_slots`, `stats.causal_runtime_buffer`): non-preemptive overrun simulation without billing unused buffer energy. A causal q90 buffer reduced overruns from **336/840 → 0/840** and actual deadline misses from **3.8% → 0.0%** with zero grid/water violations.
+- **Robust whole-run lifecycle optimizer & non-proportional WUE trade-off** (`src/gridwater/lifecycle.py`): damped persistence / EWMA hybrid + causal upper residual margin on the 108 archived NESO Great Britain episodes achieves **+33.24% energy / +34.21% carbon**, **0/108 carbon harm**, and **39% lower mean delay** (`0.98 h → 0.60 h`) than legacy persistence.
+- **Paired statistical suite** (`src/gridwater/stats.py`): paired bootstrap 95% CIs, exact sign-flip permutation tests, Holm–Bonferroni correction, and Clopper–Pearson binomial intervals.
+
+| Scenario (10 seeds × 14 days) | `constraint-joint` completion / viol. | `adaptive-ar1-aci` completion / viol. | Δ Completion (Holm `p`) | Block cov. (`ar1-aci` vs `constraint`) |
+|---|---:|---:|---:|---:|
+| `base` | 60.89% / 0.00% | **99.11% / 0.00%** | **+38.21 pp** (`p=0.0156`) | **96.1%** vs 98.6% |
+| `tight-water` | 60.89% / 0.00% | **99.06% / 0.00%** | **+38.17 pp** (`p=0.0156`) | **96.1%** vs 98.6% |
+| `regional-outage` | 58.26% / 7.14% | **96.74% / 7.14%** | **+38.48 pp** (`p=0.0156`) | **96.1%** vs 98.6% |
+| `forecast-bias` | 98.13% / 0.00% | **100.00% / 0.00%** | +1.88 pp (`p=0.1875`) | **96.1%** vs 98.6% |
+| `demand-spike` | 3.39% / 0.00% | **6.38% / 0.00%** | **+2.99 pp** (`p=0.0293`) | **93.6%** vs 92.1% |
+| `heatwave` (honest trade-off) | 59.06% / 0.00% | 3.35% / 0.00% | −55.71 pp (`p=0.0156`) | **95.7%** vs 91.4% |
+
+Under sustained `heatwave` (+0.15 PUE shift), ACI accurately holds 95.7% block coverage (vs 91.4%) at the cost of heavy admission conservatism — reported explicitly as an open trade-off. All fleet results are simulated; real facility cooling/water measurements, transmission congestion, and local GPU NVML traces remain external prerequisites for deployment claims.
+
+[Reliability report](results/reliable-study-v1/REPORT.md) · [Tables](results/reliable-study-v1/tables) · [Figures](results/reliable-study-v1/figures) · [Statistics](results/reliable-study-v1/tables/statistical_tests.csv)
+
+![Fleet safety and completion across stress scenarios](results/reliable-study-v1/figures/fleet_safety_completion.png)
+
+Reproduce & audit:
+
+```bash
+python scripts/run_reliable_study.py --config configs/reliable_study.json --output runs/reliable-rebuild
+python scripts/audit_reliable_study.py results/reliable-study-v1
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
 ## Whole-run energy, water and carbon research extension
 
 GridWater extends the questions in [EcoSchedAI, Alla et al. (2026)](https://doi.org/10.1007/s44163-026-02022-4): **does a lower-carbon execution window still help after counting waiting energy, cooling water and the power–runtime trade-off?** Existing fleet algorithms and result archives are retained.

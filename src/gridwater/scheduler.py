@@ -36,6 +36,37 @@ class Decision:
     diagnostics: dict = field(default_factory=dict)
 
 
+def terminal_day_water_tail(env, policy, now, stop, reserved_it, site, r, day, horizon, point, upper, calibration=None):
+    """Causal water reservation for fixed idle + running load from horizon end to day end.
+
+    Returns 0 when ``policy.reserve_terminal_water`` is False or the day ends
+    within the active planning horizon. Uses only observations strictly before ``now``
+    for non-oracle policies.
+    """
+    if not policy.reserve_terminal_water:
+        return 0.0
+    day_end = min(stop, (day + 1) * env.slots_per_day)
+    tail_start = now + horizon
+    if tail_start >= day_end:
+        return 0.0
+    fixed_tail = reserved_it[tail_start:day_end, r] + site.idle_kw
+    if policy.risk == 'oracle':
+        wue_tail = env.values[tail_start:day_end, r, 2]
+    else:
+        total_ahead = day_end - now
+        if calibration is not None and hasattr(calibration, 'forecaster'):
+            from .forecasting import forecast_values
+            full_pred = forecast_values(env.values[:now], total_ahead,
+                                        method=calibration.forecaster, period=env.slots_per_day)
+        else:
+            full_pred = seasonal_forecast(env.values[:now], total_ahead, env.slots_per_day)
+        wue_tail = full_pred[horizon:, r, 2].copy()
+        if policy.risk in ('joint', 'robust'):
+            margin = float(np.mean(np.maximum(0.0, upper[:, r, 2] - point[:, r, 2])))
+            wue_tail = wue_tail + margin
+    return float(np.sum(fixed_tail * wue_tail) * env.slot_hours)
+
+
 def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, price, indirect, dt):
     result = []
     for job in jobs:
@@ -47,7 +78,7 @@ def make_candidates(jobs, sites, caches, policy, now, horizon, point, carbon, pr
             transfer_gb = 0 if hit else job.model_gb
             transfer_kwh = transfer_gb*site.transfer_kwh_per_gb
             for mode in policy.power_modes:
-                duration = math.ceil(job.duration*mode.slowdown)
+                duration = math.ceil(job.duration*mode.slowdown) + policy.runtime_buffer_slots
                 for start in range(now, min(now+horizon, job.deadline)-duration-load+1):
                     end = start+load+duration
                     it = np.zeros(horizon)
@@ -134,7 +165,8 @@ def decide(jobs, sites, caches, policy, env, calibration, now, stop, reserved_it
         days = sorted(set(t//env.slots_per_day for t in range(now, now+horizon)))
         for day in days:
             mask = np.array([t//env.slots_per_day == day for t in range(now, now+horizon)])
-            remaining = site.daily_water_l-used_water.get((r, day), 0)-sum(fixed[mask]*upper[mask, r, 2])*dt
+            tail = terminal_day_water_tail(env, policy, now, stop, reserved_it, site, r, day, horizon, point, upper, calibration)
+            remaining = site.daily_water_l-used_water.get((r, day), 0)-sum(fixed[mask]*upper[mask, r, 2])*dt-tail
             coeff = {k: float(sum(c.it_kw[mask]*upper[mask, r, 2])*dt)
                      for k, c in enumerate(candidates) if c.region == r}
             add(coeff, -np.inf, remaining, True)

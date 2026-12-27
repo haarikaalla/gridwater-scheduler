@@ -1,5 +1,6 @@
 """Slot-based event replay; forecasts never access future observations."""
 from dataclasses import asdict
+import math
 import numpy as np
 from .cache import ModelCache
 from .scheduler import decide
@@ -35,9 +36,23 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                 if c.start != now:
                     continue
                 j=c.job; r=c.region
-                h=min(policy.horizon,stop-now)
-                it[now:now+h,r]+=c.it_kw
-                gpu[now:c.end,r]+=j.gpus; memory[now:c.end,r]+=j.memory_gb
+                mode_map={m.name:m for m in policy.power_modes}
+                mode_obj=mode_map.get(c.mode)
+                planned_end=c.end
+                if j.actual_duration is None and policy.runtime_buffer_slots == 0:
+                    exec_end=c.end
+                    h=min(policy.horizon,stop-now)
+                    it[now:now+h,r]+=c.it_kw
+                    overrun_slots=0
+                else:
+                    slowdown=mode_obj.slowdown if mode_obj is not None else 1.0
+                    ratio=mode_obj.power_ratio if mode_obj is not None else 1.0
+                    base_dur=j.actual_duration if j.actual_duration is not None else j.duration
+                    actual_dur=math.ceil(base_dur*slowdown)
+                    exec_end=min(stop,c.load_end+actual_dur)
+                    it[c.load_end:exec_end,r]+=j.gpus*j.kw_per_gpu*ratio
+                    overrun_slots=max(0,(c.load_end+actual_dur)-planned_end)
+                gpu[now:exec_end,r]+=j.gpus; memory[now:exec_end,r]+=j.memory_gb
                 dispatched.add(j.id)
                 if policy.cache:
                     if c.hit:
@@ -48,7 +63,9 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                 total_transfer_cost+=c.transfer_gb*sites[r].transfer_cost_per_gb
                 total_transfer_carbon+=c.transfer_kwh*env.carbon_kg_per_kwh[now,r]
                 placements.append({'job_id':j.id,'release':j.release,'deadline':j.deadline,
-                                   'region':sites[r].name,'region_index':r,'start':now,'end':c.end,
+                                   'region':sites[r].name,'region_index':r,'start':now,'end':exec_end,
+                                   'planned_end':planned_end,'overrun_slots':overrun_slots,
+                                   'deadline_met':bool(exec_end<=j.deadline),
                                    'load_slots':c.load_end-now,'mode':c.mode,'cache_hit':c.hit,
                                    'transfer_gb':c.transfer_gb,'predicted_components':c.components,
                                    'explanation':'Selected feasible placement under '+policy.name+
@@ -70,6 +87,9 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                            'gpu_used':gpu[now,r],'gpu_capacity':s.gpus,
                            'memory_gb':memory[now,r], 'water_budget_excess_l':max(0,used_water[r,day]-s.daily_water_l)})
     deadline_misses=len(jobs)-len(placements)
+    actual_deadline_misses=len(jobs)-sum(1 for p in placements if p['deadline_met'])
+    overrun_jobs=sum(1 for p in placements if p['overrun_slots']>0)
+    overrun_slots_total=sum(p['overrun_slots'] for p in placements)
     sums={key:sum(x[key] for x in hourly) for key in ['it_kwh','facility_kwh','direct_water_l','indirect_water_l','carbon_kg','energy_cost']}
     by_day={}
     for x in hourly:
@@ -80,6 +100,9 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
     region_energy={s.name:sum(x['facility_kwh'] for x in hourly if x['region']==s.name) for s in sites}
     summary={**sums,'policy':policy.name,'offered':len(jobs),'completed':len(placements),
              'deadline_misses':deadline_misses,'deadline_miss_rate':deadline_misses/max(1,len(jobs)),
+             'actual_deadline_misses':actual_deadline_misses,
+             'actual_deadline_miss_rate':actual_deadline_misses/max(1,len(jobs)),
+             'overrun_jobs':overrun_jobs,'overrun_slots':overrun_slots_total,
              'total_energy_kwh':sums['facility_kwh']+total_transfer_energy,
              'total_water_l':sums['direct_water_l']+sums['indirect_water_l'],
              'network_energy_kwh':total_transfer_energy,'network_cost':total_transfer_cost,

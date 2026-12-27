@@ -27,10 +27,13 @@ class Job:
     tenant: str = "public"
     model_gb: float = 2.0
     home: int = 0
+    actual_duration: int | None = None
 
     def __post_init__(self):
         if not all(isinstance(v, int) for v in (self.release, self.deadline, self.duration, self.gpus)):
             raise ValueError("Slot indices, duration and GPU requests must be integers")
+        if self.actual_duration is not None and (not isinstance(self.actual_duration, int) or self.actual_duration < 1):
+            raise ValueError("actual_duration must be a positive integer when provided")
         if self.release < 0 or self.deadline <= self.release or self.duration < 1 or self.gpus < 1:
             raise ValueError("Invalid job times or resources")
         if not all(np.isfinite(v) and v >= 0 for v in (self.memory_gb, self.kw_per_gpu, self.model_gb)):
@@ -108,12 +111,16 @@ class Policy:
     max_site_it_kwh: float | None = None
     replan_every: int = 1
     objective: str = 'weighted'
+    reserve_terminal_water: bool = False
+    runtime_buffer_slots: int = 0
 
     def __post_init__(self):
         if self.objective not in ('weighted', 'waterwise-strict-approx'):
             raise ValueError('Unknown objective')
         if self.horizon < 1 or self.replan_every < 1 or self.time_limit <= 0:
             raise ValueError("Invalid horizon, interval or time limit")
+        if not isinstance(self.runtime_buffer_slots, int) or self.runtime_buffer_slots < 0:
+            raise ValueError("runtime_buffer_slots must be a nonnegative integer")
         if self.risk not in ('point', 'joint', 'robust', 'oracle'):
             raise ValueError("Unknown risk mode")
         if self.strategy not in ('milp', 'fcfs', 'edf', 'round-robin', 'cooperative', 'independent', 'streaming-cooperative', 'streaming-independent'):
