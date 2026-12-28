@@ -1,0 +1,34 @@
+{
+  "status": "exploratory public-input simulation; no confirmatory claim",
+  "runs": 1260,
+  "failures": [],
+  "source_hashes": {
+    "/workspace/scratch/c5c6bfd7eb05/gridwater-research-upgrade/scripts/run_comparator_guard.py": "e50310c040b2be31e1bec656190ea9726d0f8ca803a204986ff14e64ac415e9f",
+    "src/gridwater/comparator_guard.py": "524be5fe166250c3616b3462b8dc2e316a9d2d462222dd27ff5f045355c973d9",
+    "src/gridwater/lifecycle.py": "bf52f85f7229a2d44422a40a49d2d594364ee7b99115f3487ab17973344b422b",
+    "docs/research/correctness-extension-protocol.md": "7f609f76c8d7bfd59f5591ae3ea4e8b133761c17ac5a39f2c243c7b574e18b61",
+    "results/lifecycle-development-v1/tables/power_profiles.csv": "51b84be07d178928dda0ec6676add935520533da27eaeada1eee0d97f1674e8d"
+  },
+  "artifacts": {
+    "REPORT.md": "e9d5edd8eee5496ccd046d28b0bc0507db167a7af1cc6640806a33d45b730160",
+    "config.json": "4e49231a6e3ca1ee2be0dcc70165700644af4a69874c8814d77a4619aa92f70a",
+    "figures/incremental_footprints.pdf": "2434c96e698c0c6637a69e7c7c12c8729dc6fe6b329faeb0da6a6e88d8fd8aa1",
+    "figures/incremental_footprints.png": "304abbda091c1f46914c288d7ead4cce3ef09b83e6e594fb3fb99c622f16d684",
+    "figures/incremental_footprints.svg": "c8e9208f4db43a61188d94bd1fdf010c3a2e23bb60e4a0fdec5baa0b29a1f5e6",
+    "run_records.jsonl.gz": "86b9e63724b8b999022faa62c85464675fe388d6fbf0cc25212c463eec6f45d3",
+    "sources/2025-01-01/manifest.json": "1dc88a2b295e5e1344844c7339c702c67d31d3090d995636ce101a04e8368e67",
+    "sources/2025-01-01/normalized.json": "77e87e2fd8b2168ab02380350506a632abc11f350c7cf74ccf93b84b2c7898b4",
+    "sources/2025-01-01/response.json": "9a5371144b3179d487ad9930b530e6ee358d73d94846cbd6e8f5065f72b94041",
+    "sources/2025-04-01/manifest.json": "f51868ef9988ed0709ae7e090950fcd3087f7ae1322b7dd7901f5bc5a5c4d6e1",
+    "sources/2025-04-01/normalized.json": "afb629c20a2162a26962884feae6541a225576bdb148a4ef65c7c5bf67909775",
+    "sources/2025-04-01/response.json": "9e1a08da5147226122071b626dc5ca2a443bd1242779d46533ed9f8e57cb36c7",
+    "sources/2025-07-01/manifest.json": "244789943ebbc65fa906ef945a9cf78fee0bdf4061aee02cbd9cad32f029a303",
+    "sources/2025-07-01/normalized.json": "f34a678c663dadf86c1740a45d756c1a0a120ae39b4b1f182e56fbc69a6b43e0",
+    "sources/2025-07-01/response.json": "fe3ab7e859a6bf8617a98b97243461de6d981a1fdf66555d08ce00475d6a0463",
+    "tables/coverage.csv": "94296441b6115220672c9260818d7f9d3e42efd91302cc639eb1da23deb154e7",
+    "tables/runs.csv": "9c4d6f949a41010acc51221a01dc898c1b06fbbbb04cc5f5acba2896ed6eaf14",
+    "tables/stratified.csv": "60c05fbc57f0086e1061976a031a70f9f053bdb199c8285cd2e09c8c721ce95a",
+    "tables/summary.csv": "cc7108047e57c5637b6b602eae7bb47d673bbbfe473b902b7292f9802227b0be",
+    "tables/summary.tex": "26dd6f3ff47e0416c8a3f94a6a8a857fa8b7224a297e7ca2b18adbdcfe4c7c44"
+  }
+}

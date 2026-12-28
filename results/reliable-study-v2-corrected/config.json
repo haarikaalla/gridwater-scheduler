@@ -1,0 +1,78 @@
+{
+  "status": "corrective exploratory replay v2; prior seeds reused; no final held-out claim",
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "days": 94,
+  "train_days": 20,
+  "calibration_end_day": 80,
+  "test_days": 14,
+  "jobs_per_day": 16,
+  "alpha": 0.05,
+  "horizon": 12,
+  "aci_gamma": 0.05,
+  "aci_window_blocks": 30,
+  "stress_scenarios": [
+    "base",
+    "heatwave",
+    "demand-spike",
+    "forecast-bias",
+    "tight-water",
+    "regional-outage"
+  ],
+  "terminal_water_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "runtime_uncertainty_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109
+  ],
+  "overrun_choices": [
+    0,
+    0,
+    0,
+    1,
+    2
+  ],
+  "scaling_jobs": [
+    100,
+    300,
+    600
+  ],
+  "scaling_regions": [
+    3,
+    6,
+    12
+  ],
+  "scaling_repeats": 3,
+  "scaling_seed": 140,
+  "lifecycle_source_root": "results/lifecycle-development-v1/sources",
+  "lifecycle_profile_csv": "results/lifecycle-development-v1/tables/power_profiles.csv",
+  "lifecycle_config": "configs/lifecycle_development.json"
+}

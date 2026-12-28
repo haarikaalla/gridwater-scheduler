@@ -16,3 +16,10 @@ platform differences. Runtime values are machine-specific. Read
 ## Whole-run footprint extension
 
 The [lifecycle-development-v1 report](lifecycle-development-v1/REPORT.md) adds 540 simulated single-job reservations from 108 matched-work episodes, with archived public NESO carbon input snapshots, published Zeus profiles and explicit assumed coefficients. [Tables](lifecycle-development-v1/tables) and [figures](lifecycle-development-v1/figures) distinguish energy, direct/indirect consumptive water and carbon. These records are separate from the earlier always-on fleet model and are not measured facility savings. See [measurement-readiness-v1](measurement-readiness-v1/status.json) for the unsuccessful local measurement check.
+
+
+## Correctness and comparator extension
+
+- [reliable-study-v2-corrected](reliable-study-v2-corrected/REPORT.md): corrective replay of the previous reliability seeds, with disjoint runtime calibration, issued-forecast coverage and saved tables. The raw corrective archive was lost during workspace restoration; table-level checks only. Earlier v1 archives remain unchanged.
+- [comparator-guard-v1](comparator-guard-v1/REPORT.md): 1,260 public-input simulated reservations with matched nominal work, compared with immediate capping. Includes harmful episodes and complete robust fallback.
+- [Research gates](../docs/research/research-readiness.md): unresolved claims and validation requirements.

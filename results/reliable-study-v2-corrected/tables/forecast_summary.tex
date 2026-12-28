@@ -1,0 +1,16 @@
+\begin{tabular}{lllllllll}
+stress & forecaster & n\_seeds & mean\_overall\_mae & mean\_overall\_rmse & mean\_bg\_mae & mean\_pue\_mae & mean\_wue\_mae & mean\_bg\_bias \\
+\hline
+base & seasonal\_naive & 10 & 0.1441 & 0.2823 & 0.3875 & 0.0167 & 0.0282 & 0.0008 \\
+base & seasonal\_mean & 10 & 0.1102 & 0.2157 & 0.2970 & 0.0127 & 0.0210 & 0.0016 \\
+base & seasonal\_ewma & 10 & 0.1136 & 0.2222 & 0.3059 & 0.0131 & 0.0218 & 0.0014 \\
+base & residual\_ar1 & 10 & 0.1136 & 0.2223 & 0.3060 & 0.0131 & 0.0218 & 0.0013 \\
+heatwave & seasonal\_naive & 10 & 0.1506 & 0.2846 & 0.3875 & 0.0252 & 0.0391 & 0.0008 \\
+heatwave & seasonal\_mean & 10 & 0.1375 & 0.2250 & 0.2970 & 0.0487 & 0.0669 & 0.0016 \\
+heatwave & seasonal\_ewma & 10 & 0.1300 & 0.2275 & 0.3059 & 0.0349 & 0.0493 & 0.0014 \\
+heatwave & residual\_ar1 & 10 & 0.1262 & 0.2262 & 0.3060 & 0.0286 & 0.0440 & 0.0013 \\
+demand-spike & seasonal\_naive & 10 & 0.1568 & 0.3152 & 0.4255 & 0.0167 & 0.0282 & -0.0629 \\
+demand-spike & seasonal\_mean & 10 & 0.1628 & 0.3352 & 0.4546 & 0.0127 & 0.0210 & -0.2802 \\
+demand-spike & seasonal\_ewma & 10 & 0.1435 & 0.2951 & 0.3958 & 0.0131 & 0.0218 & -0.1874 \\
+demand-spike & residual\_ar1 & 10 & 0.1426 & 0.2929 & 0.3929 & 0.0131 & 0.0218 & -0.1822 \\
+\end{tabular}

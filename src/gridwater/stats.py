@@ -94,6 +94,8 @@ def causal_runtime_buffer(completed_residuals, alpha: float = 0.1) -> int:
     (early completions) are kept when computing the distribution, and the resulting
     buffer is clamped to >= 0 integer slots.
     """
+    if not 0 < alpha < 1:
+        raise ValueError('alpha must lie in (0, 1)')
     arr = np.asarray(list(completed_residuals), dtype=float)
     if arr.size == 0:
         return 0
@@ -103,3 +105,20 @@ def causal_runtime_buffer(completed_residuals, alpha: float = 0.1) -> int:
     rank = min(len(arr), max(1, math.ceil((len(arr) + 1) * (1.0 - alpha))))
     q = float(np.sort(arr)[rank - 1])
     return max(0, int(math.ceil(q)))
+
+
+def runtime_buffer_before(completed_jobs, cutoff, alpha=0.1):
+    """Use only completed historical measurements with an explicit observation time.
+
+    Input records contain observed_at, predicted_duration and actual_duration.
+    Actual test-job durations must never be passed as a historical calibration set.
+    """
+    usable = [r for r in completed_jobs if float(r['observed_at']) < cutoff]
+    for r in usable:
+        if not all(math.isfinite(float(r[k])) for k in ('observed_at', 'predicted_duration', 'actual_duration')):
+            raise ValueError('Non-finite historical duration')
+        if min(float(r['predicted_duration']), float(r['actual_duration'])) <= 0:
+            raise ValueError('Non-positive duration')
+    return causal_runtime_buffer([r['actual_duration'] - r['predicted_duration'] for r in usable], alpha), {
+        'calibration_count': len(usable), 'cutoff': cutoff,
+        'latest_observed_at': max((r['observed_at'] for r in usable), default=None)}

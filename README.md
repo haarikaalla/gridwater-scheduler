@@ -10,6 +10,46 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## Main results
+
+**All results below are simulations.** Public inputs do not turn modeled device or facility footprints into measured savings. Compare methods at the stated service level and baseline.
+
+| Research question | Recorded result | Interpretation / evidence boundary |
+|---|---|---|
+| Does power capping reduce the modeled footprint? | Earlier 108-episode comparison: **33.67% energy/water and 33.69% carbon reduction** vs immediate nominal execution; 100% completion | Published power-profile transfer, fixed water coefficients; much of the benefit is existing power-capping technology |
+| Does scheduling add value beyond immediate capping? | New point guard: **3.44% average carbon reduction**, no modeled energy/water increase; **15/252 carbon-harm episodes**, 100% completion | Complete records audited; benefits are not uniformly safe |
+| Does the uncertainty guard improve on that baseline? | **0% additional savings**, **252/252 fallbacks**, 100% completion | Negative result: the tested box is too conservative |
+| Does adaptive calibration restore service? | Synthetic base case: **99.11% completion vs 60.89%** for constraint-joint; zero observed daily violations | Recovered table-level evidence; full corrective raw archive unavailable |
+| Does it remain useful under stress? | Heatwave completion **3.35%**; demand-spike completion **6.38%**; outage violation rate **7.14%** | The central risk-at-matched-service claim is not established |
+| Does the corrected bias test attain 95% coverage? | Adaptive issued-bound diagnostic coverage **47.14%** | Corrects the earlier unperturbed-forecast figure; not a valid 95% guarantee |
+
+**Main evidence:** [audited public comparator report](results/comparator-guard-v1/REPORT.md), [per-run public results](results/comparator-guard-v1/tables/runs.csv), [paired summary](results/comparator-guard-v1/tables/summary.csv), [recovered reliability tables](results/reliable-study-v2-corrected/REPORT.md), and [research-readiness assessment](docs/research/research-readiness.md).
+
+The recovered fleet tables report **35,488 non-optimal/non-heuristic solve statuses**. They are retained rather than excluded; missing raw logs prevent a complete status-by-status diagnosis. The repeated scalability results are reused from the archived v1 study and are not new measurements. The public guard's 1,260 records were independently checked, and four numerical tables reproduced byte-for-byte from archived inputs.
+
+## Current evidence: correctness fixes and comparator-relative scheduling
+
+The latest extension preserves all earlier results and adds a [corrected reliability replay](results/reliable-study-v2-corrected/REPORT.md) and **1,260 public-input simulations** of an explicit guard against immediate power-capped execution. These are exploratory results, not final held-out evidence or measured facility savings.
+
+**Corrections:** runtime calibration now uses disjoint historical jobs completed before evaluation; forecast-bias coverage evaluates the actual issued wrapper on a common diagnostic horizon; jobs still running at the observation cutoff are not counted as completed. The corrected per-stage tables survived workspace restoration, but the final raw archive did not; that archive supports table-level checks only. The separate public comparator study retains complete audited records. Historical v1 runtime/coverage claims below must be interpreted with these corrections; the old archive remains available for traceability. In particular, adaptive forecast-bias diagnostic coverage is **47.14%** after evaluating the biased wrapper, versus the historical unperturbed 96.1% figure. The disjoint-history runtime buffer still produces zero deadline misses in the bounded synthetic overrun scenario; this is not a general guarantee.
+
+| Method, compared with immediate capping | Mean energy/water reduction | Mean carbon reduction | Carbon-harm episodes | Completion |
+|---|---:|---:|---:|---:|
+| Existing nominal-budget scheduling | −0.706% | 3.248% | 18/252 | 100% |
+| Point-forecast comparator guard | approximately 0% | 3.435% | 15/252 | 100% |
+| Uncertainty-box comparator guard | 0% | 0% | 0/252 | 100% |
+
+The uncertainty guard falls back to immediate capping in every episode. **This is a negative result: no incremental robust scheduling benefit is established.** Water is proportional to energy under the fixed scenario coefficients. The conditional paired-carbon bound is an interval-optimization property, not a new conformal guarantee. Sources cover January, April and July 2025 in Great Britain, with 21 days of history followed by seven development days per window.
+
+[Public results and figure](results/comparator-guard-v1/REPORT.md) · [Method and limits](docs/research/paired-guard-method.md) · [Remaining research gates](docs/research/research-readiness.md) · [Registered development protocol](docs/research/correctness-extension-protocol.md)
+
+```bash
+python scripts/rebuild_evidence_upgrade.py --output runs/evidence-upgrade-rebuild
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+The rebuild uses bundled public carbon snapshots, executes fresh studies and audits their raw accounting, deadlines, source hashes and comparator constraints. The recovered archived reliability tables themselves cannot receive a raw-record audit. Install the existing research requirements first. The simulation pipeline is end to end; **novelty, the central risk/service claim, real deployment and Q1 readiness remain unestablished**.
+
 ## End-to-end reliability upgrade (v1)
 
 This release completes the core reliability engineering gaps identified in the earlier development checkpoints while keeping all prior archives untouched:

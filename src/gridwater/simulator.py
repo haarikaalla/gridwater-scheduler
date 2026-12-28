@@ -41,6 +41,7 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                 planned_end=c.end
                 if j.actual_duration is None and policy.runtime_buffer_slots == 0:
                     exec_end=c.end
+                    actual_end=c.end
                     h=min(policy.horizon,stop-now)
                     it[now:now+h,r]+=c.it_kw
                     overrun_slots=0
@@ -49,7 +50,8 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                     ratio=mode_obj.power_ratio if mode_obj is not None else 1.0
                     base_dur=j.actual_duration if j.actual_duration is not None else j.duration
                     actual_dur=math.ceil(base_dur*slowdown)
-                    exec_end=min(stop,c.load_end+actual_dur)
+                    actual_end=c.load_end+actual_dur
+                    exec_end=min(stop,actual_end)
                     it[c.load_end:exec_end,r]+=j.gpus*j.kw_per_gpu*ratio
                     overrun_slots=max(0,(c.load_end+actual_dur)-planned_end)
                 gpu[now:exec_end,r]+=j.gpus; memory[now:exec_end,r]+=j.memory_gb
@@ -63,9 +65,10 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                 total_transfer_cost+=c.transfer_gb*sites[r].transfer_cost_per_gb
                 total_transfer_carbon+=c.transfer_kwh*env.carbon_kg_per_kwh[now,r]
                 placements.append({'job_id':j.id,'release':j.release,'deadline':j.deadline,
-                                   'region':sites[r].name,'region_index':r,'start':now,'end':exec_end,
+                                   'region':sites[r].name,'region_index':r,'start':now,'end':actual_end,
+                                   'observed_end':exec_end,'finished_in_window':bool(actual_end<=stop),
                                    'planned_end':planned_end,'overrun_slots':overrun_slots,
-                                   'deadline_met':bool(exec_end<=j.deadline),
+                                   'deadline_met':bool(actual_end<=j.deadline),
                                    'load_slots':c.load_end-now,'mode':c.mode,'cache_hit':c.hit,
                                    'transfer_gb':c.transfer_gb,'predicted_components':c.components,
                                    'explanation':'Selected feasible placement under '+policy.name+
@@ -86,7 +89,8 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
                            'facility_kw':facility_kwh/dt,'grid_excess_kw':excess,
                            'gpu_used':gpu[now,r],'gpu_capacity':s.gpus,
                            'memory_gb':memory[now,r], 'water_budget_excess_l':max(0,used_water[r,day]-s.daily_water_l)})
-    deadline_misses=len(jobs)-len(placements)
+    finished=[p for p in placements if p['finished_in_window']]
+    deadline_misses=len(jobs)-len(finished)
     actual_deadline_misses=len(jobs)-sum(1 for p in placements if p['deadline_met'])
     overrun_jobs=sum(1 for p in placements if p['overrun_slots']>0)
     overrun_slots_total=sum(p['overrun_slots'] for p in placements)
@@ -95,10 +99,11 @@ def simulate(jobs, sites, env, calibration, policy, start, stop):
     for x in hourly:
         day=x['slot']//env.slots_per_day
         by_day[day]=bool(by_day.get(day,False) or x['grid_excess_kw']>1e-7 or x['water_budget_excess_l']>1e-7)
-    completions=[(p['end']-p['release'])*env.slot_hours for p in placements]
+    completions=[(p['end']-p['release'])*env.slot_hours for p in finished]
     water_excess=[max(0,v-sites[r].daily_water_l) for (r,day),v in used_water.items()]
     region_energy={s.name:sum(x['facility_kwh'] for x in hourly if x['region']==s.name) for s in sites}
-    summary={**sums,'policy':policy.name,'offered':len(jobs),'completed':len(placements),
+    summary={**sums,'policy':policy.name,'offered':len(jobs),'completed':len(finished),
+             'dispatched':len(placements),'unfinished_at_stop':len(placements)-len(finished),
              'deadline_misses':deadline_misses,'deadline_miss_rate':deadline_misses/max(1,len(jobs)),
              'actual_deadline_misses':actual_deadline_misses,
              'actual_deadline_miss_rate':actual_deadline_misses/max(1,len(jobs)),

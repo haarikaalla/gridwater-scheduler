@@ -2,7 +2,7 @@
 
 Evaluates:
   1. Causal forecaster accuracy (seasonal_naive, seasonal_mean, seasonal_ewma, residual_ar1).
-  2. Fleet safety & completion across 10 fresh paired seeds x 14 test days x 6 scenarios
+  2. Fleet safety & completion across 10 previously used paired seeds (corrective replay) x 14 test days x 6 scenarios
      (base + heatwave, demand-spike, forecast-bias, tight-water, regional-outage).
   3. Terminal day-end water reservation ablation (with vs. without reserve_terminal_water).
   4. Runtime uncertainty / overrun stress test (unbuffered vs. fixed vs. causal buffer).
@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import gzip
 import json
 import platform
 import sys
@@ -37,6 +38,7 @@ from gridwater.carbon_feed import normalize
 from gridwater.constraint_calibration import ConstraintCalibrator
 from gridwater.data import sha256
 from gridwater.experiment import write_csv
+from gridwater.evaluation import issued_coverage
 from gridwater.fixtures import synthetic
 from gridwater.forecast import Calibrator
 from gridwater.forecasting import FORECASTERS, evaluate_forecasters
@@ -54,6 +56,7 @@ from gridwater.model import Job, Policy, Site
 from gridwater.simulator import simulate
 from gridwater.stats import (
     causal_runtime_buffer,
+    runtime_buffer_before,
     holm_bonferroni,
     paired_comparison,
     wilson_or_clopper_pearson_ci,
@@ -194,6 +197,7 @@ def run_suite(config: dict, out: Path):
         "adaptive-ar1-aci",
     )
     fleet_rows = []
+    raw_runs = []
     for stress in config["stress_scenarios"]:
         for seed in seeds:
             env, sites, jobs, start, stop = synthetic(seed=seed, days=days, jobs_per_day=jobs_per_day, test_days=test_days)
@@ -230,10 +234,19 @@ def run_suite(config: dict, out: Path):
                 )
                 res = simulate(jobs, sites, env, ev_cal, policy, start, stop)
                 sm = res["summary"]
-                cov = cal.evaluate(env.values, start, stop)
+                cov = issued_coverage(ev_cal, env.values, start, stop, horizon)
                 day_events = [d["violation"] for d in res["daily_joint_events"]]
                 ci_lo, ci_hi = wilson_or_clopper_pearson_ci(day_events)
+                idle = np.array([site.idle_kw for site in sites])
+                floor_bad = np.any(env.values[start:stop, :, 0] + idle * env.values[start:stop, :, 1] > env.grid_cap_kw[start:stop] + 1e-8, axis=1)
+                floor_days = [bool(np.any(floor_bad[k:k+24])) for k in range(0, len(floor_bad), 24)]
+                run_id = f"fleet__{stress}__seed-{seed}__{method}"
+                raw_runs.append({'run_id': run_id, 'stress': stress, 'seed': seed, 'method': method,
+                                 'coverage': cov, 'idle_grid_violation_days': floor_days, 'result': res})
                 fleet_rows.append({
+                    "run_id": run_id,
+                    "idle_grid_violation_rate": float(np.mean(floor_days)),
+                    "coverage_horizon_hours": horizon,
                     "stress": stress,
                     "seed": seed,
                     "method": method,
@@ -346,14 +359,23 @@ def run_suite(config: dict, out: Path):
         rng = np.random.default_rng(seed + 5000)
         env, sites, base_jobs, start, stop = synthetic(seed=seed, days=days, jobs_per_day=12, test_days=7)
         noisy_jobs = []
-        observed_resids = []
+
         for j in base_jobs:
             delta = int(rng.choice(overrun_choices))
             act = j.duration + delta
             noisy_jobs.append(replace(j, actual_duration=act))
-            observed_resids.append(delta)
-        # Strictly past warmup half provides causal empirical residuals (no leakage from test jobs).
-        warmup_buf = causal_runtime_buffer(observed_resids[:len(observed_resids) // 4], alpha=0.1)
+
+        # Disjoint historical fixture: all jobs complete before evaluation begins.
+        _, _, historical_jobs, _, _ = synthetic(seed=seed + 20000, days=config['calibration_end_day'],
+                                                jobs_per_day=12, test_days=14)
+        history_rng = np.random.default_rng(seed + 25000)
+        historical_records = []
+        for j in historical_jobs:
+            actual = j.duration + int(history_rng.choice(overrun_choices))
+            historical_records.append({'job_id': 'history-' + j.id, 'observed_at': j.release + actual,
+                                       'predicted_duration': j.duration, 'actual_duration': actual})
+        warmup_buf, history_meta = runtime_buffer_before(historical_records, start, alpha=.1)
+        assert history_meta['calibration_count'] > 0 and history_meta['latest_observed_at'] < start
         kw = max(j.kw_per_gpu for j in noisy_jobs)
         cal = ConstraintCalibrator.fit(env.values, train_end, cal_end,
                                        [s.idle_kw for s in sites],
@@ -363,7 +385,10 @@ def run_suite(config: dict, out: Path):
                          horizon=12, runtime_buffer_slots=buf)
             res = simulate(noisy_jobs, sites, env, cal, pol, start, stop)
             sm = res["summary"]
+            raw_runs.append({'run_id': f'runtime__seed-{seed}__{label}', 'historical_records': historical_records,
+                             'calibration': history_meta, 'result': res})
             rt_rows.append({
+                **history_meta,
                 "seed": seed,
                 "policy": label,
                 "buffer_slots": buf,
@@ -473,6 +498,10 @@ def run_suite(config: dict, out: Path):
     write_csv(out / "tables/lifecycle_summary.csv", lc_summary)
     _latex_table(out / "tables/lifecycle_summary.tex", lc_summary)
 
+    with gzip.open(out / 'run_records.jsonl.gz', 'wt', encoding='utf-8') as handle:
+        for record in raw_runs:
+            handle.write(json.dumps(record) + '\n')
+
     # ---- 6. Repeated Scalability Timing & Peak Memory ----
     print("[6/6] Running repeated scalability & memory benchmark...", flush=True)
     scale_rows = []
@@ -512,6 +541,10 @@ def run_suite(config: dict, out: Path):
             scale_rows[-1]["parity_with_dense"] = match
             scale_rows[-2]["parity_with_dense"] = match
     write_csv(out / "tables/scalability.csv", scale_rows)
+
+    with gzip.open(out / 'run_records.jsonl.gz', 'wt', encoding='utf-8') as handle:
+        for record in raw_runs:
+            handle.write(json.dumps(record) + '\n')
 
     # ---- Generate Figures ----
     _render_figures(out, fc_summary, fleet_summary, term_rows, rt_rows, lc_summary, lc_tradeoff_rows, scale_rows)
@@ -651,9 +684,9 @@ def _render_figures(out, fc_summary, fleet_summary, term_rows, rt_rows, lc_summa
 
 def _write_report(out, fc_summary, fleet_summary, stat_rows, term_rows, rt_rows, lc_summary, lc_tradeoff_rows, scale_rows, elapsed):
     lines = [
-        "# GridWater Reliability Benchmark v1",
+        "# GridWater Corrected Reliability Benchmark v2",
         "",
-        f"Completed in {elapsed:.1f} s. All fleet runs are **simulations** on 10 fresh paired seeds (`100–109`, 14 test days each). Lifecycle runs replay **archived official NESO Great Britain carbon snapshots** with the published Zeus V100 power curve; water coefficients and site capacities remain modeled scenarios.",
+        (f"Completed in {elapsed:.1f} s. " if elapsed is not None else "Recovered per-stage tables; full-run elapsed time unavailable. ") + f"All fleet runs are **simulations** on 10 previously used paired seeds (corrective replay) (`100–109`, 14 test days each). Lifecycle runs replay **archived official NESO Great Britain carbon snapshots** with the published Zeus V100 power curve; water coefficients and site capacities remain modeled scenarios.",
         "",
         "## 1. Causal Forecaster Comparison (Mean across 10 seeds)",
         "",
@@ -665,7 +698,7 @@ def _write_report(out, fc_summary, fleet_summary, stat_rows, term_rows, rt_rows,
 
     lines += [
         "",
-        "## 2. Fleet Safety & Completion (10 seeds × 14 test days = 140 site-window days/scenario)",
+        "## 2. Fleet Safety & Completion (10 seeds × 14 test days = 140 fleet-days/scenario)",
         "",
         "| Stress | Method | Completion % | Energy kWh | Water L | Joint Day Viol. % | Block Cov. % | Solver s |",
         "|---|---|---:|---:|---:|---:|---:|---:|",
@@ -744,6 +777,11 @@ def _write_report(out, fc_summary, fleet_summary, stat_rows, term_rows, rt_rows,
         f"All {len(scale_rows)//2} dense/streaming cells matched completed job IDs: **{all(r['parity_with_dense'] for r in scale_rows)}**.",
         "",
         "## Evidence Boundaries",
+        "",
+        "- Corrective development replay on existing seeds; not untouched confirmatory evidence. Runtime buffers use disjoint completed historical jobs. Coverage is evaluated on the actual issued wrapper at a common 12-hour diagnostic horizon.",
+        "- Terminal water tails extrapolate a margin beyond the calibrated horizon and are an engineering reserve, not a certified day-end bound. Adaptive clipped quantiles likewise have no inherited finite-sample risk theorem.",
+        "- Raw daily violation rates retain idle/background infeasibility; fleet_runs.csv separately reports unavoidable idle-only grid violation days.",
+        "- Per-run Clopper-Pearson intervals assume independent days and are descriptive only for these serial traces; seed-level paired bootstrap is used for method differences. Holm families are eight comparisons within each scenario, not all possible manuscript claims.",
         "",
         "- Fleet outcomes are simulated on synthetic scenarios; real facility PUE/WUE measurements, real transmission congestion, and local GPU NVML measurements remain external prerequisites for operational deployment.",
         "- Adaptive Conformal Inference (Gibbs & Candes 2021) is established prior art; this benchmark validates its engineering reliability and trade-offs, not algorithmic novelty claims.",

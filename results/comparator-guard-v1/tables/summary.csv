@@ -1,0 +1,6 @@
+method,runs,completion_rate,energy_kwh_reduction_vs_cap_pct,water_l_reduction_vs_cap_pct,carbon_kg_reduction_vs_cap_pct,delay_h,energy_kwh_harm_vs_cap,water_l_harm_vs_cap,carbon_kg_harm_vs_cap,fallback_to_cap
+immediate-nominal,252,1.0,-50.76299787571468,-50.76299787571468,-50.83151341531151,0.0,252,252,252,0
+immediate-capped,252,1.0,0.0,0.0,0.0,0.0,0,0,0,252
+joint-nominal-budget,252,1.0,-0.7059199354440683,-0.7059199354440682,3.2483955266237756,1.0138888888888888,5,5,18,188
+point-comparator-guard,252,1.0,-5.5527014004954595e-14,-5.5612488011170854e-14,3.435245847653621,0.9682539682539683,0,0,15,193
+box-comparator-guard,252,1.0,0.0,0.0,0.0,0.0,0,0,0,252
