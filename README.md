@@ -10,6 +10,18 @@ A reproducible Python research simulator for comparing environmental scheduling 
 
 </div>
 
+## Research scope and manuscript
+
+**Research question:** Can forecast-aware scheduling reduce energy, water and grid pressure while preserving useful work—and does it add value beyond immediate power capping?
+
+GridWater is an end-to-end **research simulation project**: public-input preparation, forecasting, calibration, constrained scheduling, whole-reservation footprint accounting, comparator evaluation and archived evidence. Its contribution is presently an empirical study of service, safety and environmental trade-offs, not a proven new risk guarantee or a deployed agentic framework.
+
+[Research manuscript](docs/manuscript/MANUSCRIPT.md) · [Complete evidence inventory](docs/manuscript/artifact_inventory.csv) · [Document rebuild and supplement](docs/manuscript/README.md) · [Literature and novelty boundaries](docs/research/novelty-review.csv)
+
+The manuscript includes **six main tables and five key figures**; its complete supplement preserves **62 CSV tables, 29,461 data rows and 37 figure panels** with original files and provenance. Counts include historical and corrected variants, not independent replications. EcoSchedAI is cited as prior work. All existing results remain available; no negative result is removed.
+
+**Evidence-backed conclusion:** capping explains most modeled energy/water gains; shifting adds modest average carbon benefit with some harmful episodes, while the tested uncertainty-box guard falls back completely. The central 5% risk claim at matched completion and Q1 submission readiness remain unestablished.
+
 ## Main results
 
 **All results below are simulations.** Public inputs do not turn modeled device or facility footprints into measured savings. Compare methods at the stated service level and baseline.
@@ -51,6 +63,8 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 The rebuild uses bundled public carbon snapshots, executes fresh studies and audits their raw accounting, deadlines, source hashes and comparator constraints. The recovered archived reliability tables themselves cannot receive a raw-record audit. Install the existing research requirements first. The simulation pipeline is end to end; **novelty, the central risk/service claim, real deployment and Q1 readiness remain unestablished**.
 
 ## End-to-end reliability upgrade (v1)
+
+> Historical archive: this section is preserved for traceability. Its runtime-calibration procedure and forecast-bias coverage are superseded by [corrected v2](results/reliable-study-v2-corrected/REPORT.md). Use the manuscript and corrected report for current interpretation; v2 itself has table-only provenance.
 
 This release completes the core reliability engineering gaps identified in the earlier development checkpoints while keeping all prior archives untouched:
 
