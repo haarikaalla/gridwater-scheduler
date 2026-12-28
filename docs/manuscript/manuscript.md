@@ -120,7 +120,7 @@ Heatwave completion falls to 3.35%, versus 59.06% for constraint-joint, despite 
 
 Corrected forecast-bias coverage is 47.14% for adaptive AR1–ACI. Earlier values obtained without evaluating the biased wrapper are superseded. High completion or zero observed violations cannot validate a miscalibrated prediction interval. The central claim is therefore not supported across these conditions.
 
-@figure:results/reliable-study-v2-corrected/figures/fleet_safety_completion.png|Figure 3. Corrected synthetic fleet safety and completion. These recovered tables lack final raw execution records. Low resource use with low completion is not equal-service efficiency.
+@figure:results/reliable-study-v2-corrected/figures/fleet_safety_completion.png|Figure 3. Corrected synthetic fleet safety and completion. These recovered tables lack final raw execution records. The embedded “fresh seeds” label is inherited from v1; corrective evaluation reused the seeds. Low resource use with low completion is not equal-service efficiency.
 
 ### 5.3 Whole-reservation accounting changes the conclusion
 
